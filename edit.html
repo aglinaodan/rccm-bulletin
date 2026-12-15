@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulletin Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#701117}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;background:#f4f1f1;color:#222;font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--m);color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;font-weight:600;margin:0;flex:1}
+header a{color:#fff;font-size:13px}
+#st{font-size:13px;opacity:.9}
+main{max-width:900px;margin:16px auto;padding:0 14px 80px}
+details{background:#fff;border:1px solid #e3dcdc;border-radius:8px;margin-bottom:10px}
+summary{padding:12px 16px;font-weight:600;cursor:pointer;color:var(--m)}
+.bd{padding:4px 16px 16px;display:grid;gap:10px}
+label{display:grid;gap:4px;font-size:12px;color:#555;font-weight:600}
+input,textarea,select{font:inherit;font-weight:400;color:#222;padding:8px 10px;border:1px solid #cfc7c7;border-radius:6px;width:100%;background:#fff}
+textarea{resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px solid #e3dcdc;border-radius:6px;padding:10px;display:grid;gap:8px;background:#fcfafa}
+.item .row3{display:grid;grid-template-columns:70px 1fr 1fr;gap:8px}
+.ck{display:flex;gap:8px;align-items:center;font-weight:400;font-size:13px;color:#444}.ck input{width:auto}
+button{font:inherit;font-weight:600;border:1px solid var(--m);background:#fff;color:var(--m);border-radius:6px;padding:7px 12px;cursor:pointer}
+button.p{background:var(--m);color:#fff}button.x{border-color:#bbb;color:#777;padding:5px 9px}
+button.p:disabled{opacity:.5}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+.warn{background:#fff4e5;border:1px solid #f0c987;padding:8px 10px;border-radius:6px;font-size:13px}
+.hint{font-size:12px;color:#777;font-weight:400}
+.th{max-height:70px;max-width:160px;border:1px solid #ddd;border-radius:4px;background:#fff}
+.imgs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){.row{grid-template-columns:1fr}.item .row3{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Bulletin Editor</h1><span id="st">Loading…</span><a href="index.html" target="_blank">Open bulletin</a><button class="p" data-act="save" id="sv">Save to Firebase</button></header>
+<main id="app"></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// ===== PASTE YOUR FIREBASE CONFIG (same in index.html) =====
+const firebaseConfig={apiKey:"",authDomain:"",databaseURL:"",projectId:"",appId:""};
+// ===========================================================
+const DEFAULT={
+ time:'10:00 AM',dateOverride:'',serviceName:'Worship service',
+ tagline:'Gathering around the Word of God, Preaching the Gospel of Christ to the City.',
+ venue:'Roof Deck, G Square Residences,\nJulio Nakpil St., cor. Taft Avenue\nMalate, Manila',
+ about:"exists to glorify God by making disciples through the faithful preaching of God's Word, the ordinary life of the local church, and the proclamation of the gospel of Jesus Christ.\n\nWe believe the Bible is God's sufficient and authoritative Word, and that the gospel is God's power to save and transform sinners. As a church, we gather each Lord's Day to worship Christ, hear His Word preached, pray, sing, celebrate baptism and the Lord's Supper, and encourage one another to persevere in faith.\n\nWhether you are exploring Christianity or looking for a church family, we pray you will find Christ honored, His Word treasured, and His people eager to welcome you.",
+ fb:'fb.me/redeemerccmanila',fbQr:'https://fb.me/redeemerccmanila',email:'info@redeemermanila.org',phone:'09178514397',
+ welcome:"Greetings!\n\nAt Redeemer Christian Church Manila, we believe the church is not built around personalities or programs, but around Jesus Christ and His gospel. Everything we do — from our singing and praying to the preaching of God's Word and the Lord's Table — is meant to help us behold Christ together and respond to Him in faith.\n\nOur desire is simple: that God's Word would be faithfully preached, His people lovingly shepherded, and His gospel clearly proclaimed. Whether you've been following Jesus for many years or are simply curious about the Christian faith, we hope you'll hear the good news of what God has done for sinners through His Son.\n\nThank you for worshiping with us today. Our prayer is that as we gather around God's Word, you would see that Christ is faithful, Christ is sufficient, and Christ is worthy of your trust and worship.",
+ pastorName:'John Hofileña',pastorRole:'Lead Pastor\nRedeemer Christian Church Manila',
+ reminders:['Please **silence** your phones during the service.','**Children are always welcome** to participate in worship with their families.','If this is your first time to attend, we would like to give you a **free Bible**.\nPlease approach one of our ushers in the back to receive one.','Please **scan the QR code** on the back page to **find out more about our church.**'],
+ doxology:{title:'God be Praised',text:"Praise God, from whom all blessings flow;\nPraise Him, all creatures here below;\nPraise Him above, ye heav'nly host;\nPraise Father, Son, and Holy Ghost.\nAmen."},
+ announcements:[{label:'Sunday Service Series',title:'5 Psalms for Christmas',detail:'10AM |  GSquare Residences Roofdeck'},{label:'Sunday School',title:'The Book of Revelation',detail:'2PM | After Sunday Service'},{label:'Wednesday Bible Study',title:'Hebrews: Jesus is Better',detail:'7:00PM - 9:00PM, GSquare - Gym Area'}],
+ groups:[{city:'Makati',when:'Thursday | 7:15PM',contacts:'Ptr. John Hofileña / Jomar Policarpio'},{city:'Quezon City',when:'Thursday | 7:00PM',contacts:'Cjay Del Prado'},{city:'Taft, Manila',when:'Friday | 7:00PM',contacts:'Ezekiel Florencio / Bernard Glenn Sicat'},{city:'Paco, Manila',when:'Friday | 6:30PM',contacts:'Hans Zambales / Bonn Mendoza'},{city:'Pasig/Manda',when:'Friday | 7:00PM',contacts:'JR Buenconsejo / Charlou Abulencia'},{city:'BGC, Taguig',when:'Tuesday | 6:00PM',contacts:'Astro Albania'}],
+ groupsQr:'',prayerQr:'',prayerCaption:'How can we pray for you? Send a prayer request here.',
+ songs:{s1:{title:'Great Is Thy Faithfulness',writers:'Shane Corey Barnard / Bethany Joy Barnard',lyrics:''},s2:{title:'O Come, O Come, Emmanuel',writers:'Lari Goss',lyrics:''},s3:{title:'There Is One Gospel',writers:'Jonny Robinson & Rich Thompson',lyrics:''},s4:{title:'All Glory Be to Christ',writers:'Dustin Kensrue',lyrics:''}},
+ order:[
+  {kind:'text',label:'Call to Worship',ref:'Lamentations 3:21-26',person:'Bro. Astro Albania'},
+  {kind:'song',label:'Hymn/Song of Adoration',songId:'s1'},
+  {kind:'text',label:'Prayer of Praise',person:'Bro. Astro Albania'},
+  {kind:'text',label:'Call to Confession',ref:'Psalm 78:32-39',person:'Bro. Astro Albania'},
+  {kind:'song',label:'Hymn/Song of Confession',songId:'s2'},
+  {kind:'text',label:'Prayer of Confession',person:'Bro. Astro Albania'},
+  {kind:'text',label:'Assurance of Forgiveness',ref:'Gal 4:4-7',person:'Bro. Astro Albania'},
+  {kind:'song',label:'Hymn/Song of Thanks',songId:'s3'},
+  {kind:'text',label:'Offertory',person:'Bro. Astro Albania'},
+  {kind:'text',label:'Prayer of Petition',person:'EIT C-jay Indiongco'},
+  {kind:'text',label:'Scripture Reading',ref:'Psalm 89:1-4, 19-37, 52',note:'Reader: This is the Word of the Lord. (Ito ang Salita ng Panginoon.)\nResponse: Thanks be to God. (Salamat sa Diyos.)'},
+  {kind:'text',label:'Message',ref:'Advent 2: Promise',person:'EIT Mil Matienzo'},
+  {kind:'song',label:'Hymn/Song of Response',songId:'s4'},
+  {kind:'text',label:'The Lord’s Table',person:'Ptr. Julius Berdan'},
+  {kind:'text',label:'Benediction & Doxology',person:'Ptr. Julius Berdan'},
+  {kind:'text',label:'Announcements',person:'Bro. Astro Albania'}],
+ creed:{title:'Nicene Creed',text:'',footnote:'Nicene Creed (A.D. 325; revised at Constantinople, A.D. 381). Modern English translation.'},
+ giving:{title:'To support our ministry:',text:'Scan the QR code to give\nvia digital transfer.',thanks:'Thank you for partnering\nwith us in the gospel.'},
+ plant:{title:"We’re praying for a\n**church plant** in Pasay City.",text:"**One church alone cannot reach Metro Manila with the gospel.**\n\nWe long to see more gospel-centered churches planted across our city. By God's grace, we are currently preparing to plant a church in Pasay City, near the airport area.\n\nPlease pray with us for this work. If you would like to learn more or partner with us, we'd love to talk with you."},
+ images:{logo:'',pastor:'',giveQr:'',map:'',partners:[]},hidden:{}
+};
+const A=x=>Array.isArray(x)?x.filter(Boolean):Object.values(x||{});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D,db,dirty=false;
+const $=id=>document.getElementById(id);
+const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],D);
+const set=(p,v)=>{const a=p.split('.');let o=D;while(a.length>1){const k=a.shift();o=o[k]??={}}o[a[0]]=v;mark()};
+const mark=()=>{dirty=true;$('st').textContent='Unsaved changes'};
+const uid=()=>'s'+Math.random().toString(36).slice(2,8);
+// field builders
+const f=(p,l,o={})=>{const v=get(p)??'';const lines=o.lines?' data-lines="1"':'';
+  return o.area?`<label>${l}<textarea data-p="${p}"${lines} rows="${o.rows||3}">${esc(o.lines?A(get(p)).join('\n'):v)}</textarea></label>`
+   :`<label>${l}<input type="${o.type||'text'}" data-p="${p}" value="${esc(v)}"></label>`};
+const hide=k=>`<label class="ck"><input type="checkbox" data-c="hidden.${k}" ${get('hidden.'+k)?'checked':''}> Hide this section in the bulletin</label>`;
+const imgf=(p,l)=>{const v=get(p);return `<div class="imgs"><b style="font-size:12px;color:#555;min-width:90px">${l}</b>${v?`<img class="th" src="${v}">`:''}<input type="file" accept="image/*" data-img="${p}" style="width:auto">${v?`<button class="x" data-act="rmimg" data-p="${p}">Remove</button>`:''}</div>`};
+const sec=(t,b,open)=>`<details ${open?'open':''}><summary>${t}</summary><div class="bd">${b}</div></details>`;
+function view(){
+  const songs=D.songs||{},ord=A(D.order),ns=ord.filter(o=>o.kind==='song').length;
+  const opts=sel=>`<option value="">— pick a saved song —</option>`+Object.entries(songs).map(([id,s])=>`<option value="${id}" ${id===sel?'selected':''}>${esc(s.title||'(untitled)')}</option>`).join('');
+  const open=[...document.querySelectorAll('details')].map(d=>d.open);
+  $('app').innerHTML=
+  sec('Service details',`<div class="row">${f('dateOverride','Date override (leave empty to auto-use the coming Sunday)',{type:'date'})}${f('time','Time')}</div>
+   <div class="hint">The date follows the next Sunday (Manila time) automatically. Today counts on Sunday itself.</div>
+   ${f('serviceName','Service name')}${f('tagline','Cover tagline',{area:1})}${f('venue','Venue (one line per row)',{area:1})}${imgf('images.logo','Cover logo')}`,1)+
+  sec('Order of service',`${ns>4?'<div class="warn">The booklet has 4 song pages. Only the first 4 songs in the order are printed.</div>':''}`+
+   ord.map((o,i)=>`<div class="item"><div class="bar"><b style="flex:1;color:#555">#${i+1}</b><button class="x" data-act="up" data-i="${i}">↑</button><button class="x" data-act="dn" data-i="${i}">↓</button><button class="x" data-act="delo" data-i="${i}">Delete</button></div>
+    <div class="row"><label>Type<select data-p="order.${i}.kind"><option value="text" ${o.kind!=='song'?'selected':''}>Text item</option><option value="song" ${o.kind==='song'?'selected':''}>Song</option></select></label>${f(`order.${i}.label`,'Label (e.g. Call to Worship)')}</div>
+    ${o.kind==='song'?`<label>Song<select data-p="order.${i}.songId" data-redraw="1">${opts(o.songId)}</select></label>`
+     :`<div class="row">${f(`order.${i}.ref`,'Scripture / title (shown in red italic)')}${f(`order.${i}.person`,'Person')}</div>${f(`order.${i}.note`,'Small note under the row (optional)',{area:1,rows:2})}`}
+    ${o.kind==='song'?'':''}</div>`).join('')+
+   `<div class="bar"><button data-act="addo">+ Add text item</button><button data-act="addos">+ Add song item</button></div>
+   <div class="hint">For song items, the person column stays empty as in the printed bulletin.</div>${hide('order')}`,1)+
+  sec('Song library',`<div class="hint">Songs saved here can be picked in the order of service. Lyrics: use [Verse 1], [Chorus] etc. on their own line to make bold headings.</div>`+
+   Object.entries(songs).map(([id,s])=>`<div class="item"><div class="bar"><b style="flex:1;color:#555">${esc(s.title||'(untitled)')}</b><button class="x" data-act="dels" data-id="${id}">Delete</button></div>
+    <div class="row">${f(`songs.${id}.title`,'Title')}${f(`songs.${id}.writers`,'Songwriters')}</div>${f(`songs.${id}.lyrics`,'Lyrics',{area:1,rows:10})}</div>`).join('')+
+   `<button data-act="adds">+ New song</button>`)+
+  sec('Welcome page',`${f('welcome','Welcome letter',{area:1,rows:12})}<div class="row">${f('pastorName','Pastor name')}${f('pastorRole','Title (2 lines)',{area:1,rows:2})}</div>${imgf('images.pastor','Pastor photo')}
+   ${f('reminders','Reminders (one per line, **bold** supported)',{area:1,rows:6,lines:1})}${hide('welcome')}`)+
+  sec('Doxology & announcements',`${f('doxology.title','Doxology title')}${f('doxology.text','Doxology text',{area:1,rows:5})}${hide('doxology')}<hr>`+
+   A(D.announcements).map((a,i)=>`<div class="item"><div class="bar"><b style="flex:1;color:#555">Announcement ${i+1}</b><button class="x" data-act="dela" data-i="${i}">Delete</button></div>${f(`announcements.${i}.label`,'Small label')}${f(`announcements.${i}.title`,'Title')}${f(`announcements.${i}.detail`,'Time / place')}</div>`).join('')+
+   `<button data-act="adda">+ Add announcement</button>${hide('announcements')}`)+
+  sec('Bible Reading in the City',A(D.groups).map((g,i)=>`<div class="item"><div class="bar"><b style="flex:1;color:#555">${esc(g.city)}</b><button class="x" data-act="delg" data-i="${i}">Delete</button></div>
+    <div class="row3">${''}<div></div></div><div class="row">${f(`groups.${i}.city`,'Area')}${f(`groups.${i}.when`,'Day | Time')}</div>${f(`groups.${i}.contacts`,'Contact people')}</div>`).join('')+
+   `<button data-act="addg">+ Add group</button>${f('groupsQr','QR link (contact form URL, QR is generated automatically)')}${hide('groups')}`)+
+  sec('Creed',`${f('creed.title','Title')}${f('creed.text','Creed text (line breaks are kept)',{area:1,rows:14})}${f('creed.footnote','Footnote')}${hide('creed')}`)+
+  sec('Giving & church plant',`${f('giving.title','Heading')}${f('giving.text','Instruction text',{area:1,rows:2})}${f('giving.thanks','Thank you text',{area:1,rows:2})}${imgf('images.giveQr','Giving QR image')}
+   <hr>${f('plant.title','Church plant heading (**bold** shows in red)',{area:1,rows:2})}${f('plant.text','Church plant text',{area:1,rows:8})}${imgf('images.map','Map image')}${hide('giving')}${hide('plant')}`)+
+  sec('Notes page',`${f('prayerQr','Prayer request link (QR is generated automatically)')}${f('prayerCaption','QR caption')}${hide('notes')}`)+
+  sec('Back cover',`${f('about','About text (blank line between paragraphs)',{area:1,rows:10})}<div class="row">${f('fb','Facebook text')}${f('fbQr','Facebook QR link')}</div><div class="row">${f('email','Email')}${f('phone','Phone')}</div>${hide('contact')}<hr>
+   <b>Partner logos</b><div class="imgs">${A(D.images.partners).map((s,i)=>`<span><img class="th" src="${s}"><br><button class="x" data-act="delp" data-i="${i}">Remove</button></span>`).join('')}</div><input type="file" accept="image/*" data-img="images.partners" style="width:auto">${hide('partners')}`);
+  document.querySelectorAll('details').forEach((d,i)=>{if(open[i]!==undefined)d.open=open[i]});
+}
+// events
+const on=e=>{const t=e.target;
+  if(t.dataset.p){set(t.dataset.p,t.dataset.lines?t.value.split('\n').filter(x=>x.trim()):t.value);if(t.dataset.redraw||t.tagName==='SELECT')view()}
+  else if(t.dataset.c){set(t.dataset.c,t.checked)}};
+document.addEventListener('input',on);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')on(e)});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset.img||!t.files[0])return;
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    const u=c.toDataURL('image/png'),p=t.dataset.img;
+    if(p==='images.partners'){const a=A(D.images.partners);a.push(u);D.images.partners=a}else set(p,u);mark();view()};im.src=r.result};r.readAsDataURL(t.files[0])});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+  const ord=()=>D.order=A(D.order);
+  if(a==='save'){if(!db)return alert('Add your Firebase config at the top of this file.');b.disabled=true;
+    try{await db.ref('bulletin').set(JSON.parse(JSON.stringify(D)));dirty=false;$('st').textContent='Saved '+new Date().toLocaleTimeString()}catch(err){$('st').textContent='Save failed: '+err.message}b.disabled=false;return}
+  if(a==='up'&&i>0){ord();[D.order[i-1],D.order[i]]=[D.order[i],D.order[i-1]]}
+  if(a==='dn'&&i<ord().length-1){[D.order[i+1],D.order[i]]=[D.order[i],D.order[i+1]]}
+  if(a==='delo'){ord().splice(i,1)}
+  if(a==='addo'){ord().push({kind:'text',label:'',ref:'',person:''})}
+  if(a==='addos'){ord().push({kind:'song',label:'Hymn/Song of ',songId:''})}
+  if(a==='adds'){(D.songs??={})[uid()]={title:'New song',writers:'',lyrics:''}}
+  if(a==='dels'){if(!confirm('Delete this song from the library?'))return;delete D.songs[b.dataset.id]}
+  if(a==='adda'){D.announcements=A(D.announcements);D.announcements.push({label:'',title:'',detail:''})}
+  if(a==='dela'){D.announcements=A(D.announcements);D.announcements.splice(i,1)}
+  if(a==='addg'){D.groups=A(D.groups);D.groups.push({city:'',when:'',contacts:''})}
+  if(a==='delg'){D.groups=A(D.groups);D.groups.splice(i,1)}
+  if(a==='delp'){D.images.partners=A(D.images.partners);D.images.partners.splice(i,1)}
+  if(a==='rmimg'){set(b.dataset.p,'')}
+  mark();view()});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+// boot
+(async()=>{
+  try{firebase.initializeApp(firebaseConfig);db=firebase.database();
+    const s=await db.ref('bulletin').get();D=s.val();$('st').textContent=D?'Loaded':'No data yet, starting from the current bulletin'}
+  catch(e){$('st').textContent='Firebase not configured'}
+  if(!D)D=JSON.parse(JSON.stringify(DEFAULT));
+  D.order=A(D.order);D.images??={};D.images.partners=A(D.images.partners);D.hidden??={};D.songs??={};
+  view();
+})();
+</script></body></html>
