@@ -18,9 +18,9 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 .L{--pl:56px}.R{--pl:69px}
 .sh .lb{font-weight:700;color:var(--m);font-size:17px}
 .sh .tt{font-weight:300;font-size:30px;letter-spacing:-.3px;margin-top:2px}
-.ly{position:absolute;top:150px;left:var(--pl);width:585px;height:690px;columns:2;column-gap:14px;column-fill:auto;font-size:17px;line-height:23.4px}
-.ly div{min-height:23.4px}.ly b{font-weight:700}
-.ft{position:absolute;bottom:26px;left:var(--pl);font-size:12px;color:#777}
+.ly{position:absolute;top:150px;left:var(--pl);width:585px;height:690px;columns:2;column-gap:14px;column-fill:auto;font-size:17px;line-height:1.376}
+.ly div{min-height:1.376em}.ly b{font-weight:700}
+.ft{position:absolute;bottom:26px;left:var(--pl);right:30px;font-size:12px;line-height:1.35;color:#777}
 .dot{border-top:2px dotted #e6c3c7;position:absolute}
 .mt{color:var(--m);font-weight:300}
 /* back cover */
@@ -38,7 +38,7 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 .cv .sv{position:absolute;left:56px;top:655px;border-left:7px solid var(--m);padding-left:17px;height:185px;width:420px}
 .sv .a{color:var(--m);font-weight:700;font-size:27px;line-height:30px}
 .sv .b{font-weight:300;font-size:30px;line-height:36px;color:#444}
-.sv .c{font-weight:700;font-size:21px;margin-top:2px;padding-bottom:14px;border-bottom:2px dotted var(--m);width:310px}
+.sv .c{font-weight:700;font-size:21px;margin-top:2px;padding-bottom:14px;border-bottom:2px dotted var(--m);min-width:310px;display:inline-block;white-space:nowrap}
 .sv .d{display:flex;gap:10px;margin-top:20px;font-weight:300;font-size:18.5px;line-height:23px;color:#333}
 .sv .d svg{width:26px;flex:none}
 /* welcome */
@@ -52,6 +52,12 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 .wl .rm{position:absolute;left:35px;top:722px;width:590px}
 .wl .rm h3{font-weight:300;font-size:20px;letter-spacing:2px;margin-bottom:12px}
 .wl li{font-size:13px;letter-spacing:1.3px;line-height:21px;font-weight:300;margin-left:18px}
+
+.ct{position:absolute;left:var(--pl);right:30px;font-size:17px;line-height:1.38;overflow:visible}
+.ct .cl{font-weight:700;color:var(--m);font-size:1em;margin-bottom:.5em}
+.ct .qa{position:relative;margin-bottom:.8em}.ct .qn{font-weight:700;color:var(--m)}
+.ct .qq{font-weight:300;font-size:1.35em;line-height:1.2;letter-spacing:-.3px;margin:.1em 0 .3em}
+.ct .qb{font-weight:300;white-space:pre-line}.ct .cf{font-size:.7em;color:#777;line-height:1.35;margin-top:.6em}
 /* order */
 .od h1{position:absolute;right:34px;top:58px;font-weight:300;font-size:33px;color:#666;letter-spacing:.5px}.od h1 b{font-weight:700}
 .od .rows{position:absolute;left:0;right:0;top:122px}
@@ -61,7 +67,7 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 .od .nt{padding-left:70px;font-size:11.5px;color:#777;line-height:15px;margin:-4px 0 10px}
 .od.ln::before{left:58px;top:122px}
 /* creed */
-.cr .ly{height:690px;font-size:17px;line-height:23.4px}
+.cr .ly{height:690px}
 /* giving */
 .gv h2{position:absolute;left:50px;top:70px;font-weight:300;font-size:38px;letter-spacing:-1px}
 .gv .q{position:absolute;left:52px;top:130px;width:160px;height:213px;object-fit:contain}
@@ -123,7 +129,7 @@ const A=x=>Array.isArray(x)?x.filter(Boolean):Object.values(x||{});
 const qr=u=>u?`https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=${encodeURIComponent(u)}`:'';
 const img=(s,c)=>s?`<img class="${c||''}" src="${s}" alt="">`:'';
 const roman=n=>{let r='';[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,s])=>{while(n>=v){r+=s;n-=v}});return r};
-let D=null;
+let D=null,LIB={};
 const hid=k=>D.hidden&&D.hidden[k];
 function svcDate(){
   if(D.dateOverride){const[y,m,d]=D.dateOverride.split('-').map(Number);return new Date(y,m-1,d)}
@@ -141,7 +147,7 @@ function songPage(n,cls){
   const o=songs()[n];const s=o&&(D.songs||{})[o.songId];
   if(!s)return `<div class="pg ${cls}"></div>`;
   const ly=String(s.lyrics||'').split('\n').map(l=>/^\s*\[.*\]\s*$/.test(l)?`<div><b>${esc(l.trim())}</b></div>`:`<div>${esc(l)}</div>`).join('');
-  return `<div class="pg ${cls} ln"><div class="sh"><div class="lb">${esc((o.label||'').replace(/Hymn\/Song/i,'Hymn'))}</div><div class="tt">${esc(s.title)}</div></div><div class="ly">${ly}</div><div class="ft">${s.writers?'Songwriters: '+esc(s.writers):''}</div><i class="num">${cls==='L'?(n===0?3:9):(n===1?4:6)}</i></div>`;
+  return `<div class="pg ${cls} ln"><div class="sh"><div class="lb">${esc((o.label||'').replace(/Hymn\/Song/i,'Hymn'))}</div><div class="tt">${esc(s.title)}</div></div><div class="ly" data-fit="17">${ly}</div><div class="ft">${s.credit?esc(s.credit).replace(/\n/g,'<br>'):(s.writers?'Songwriters: '+esc(s.writers):'')}</div><i class="num">${cls==='L'?(n===0?3:9):(n===1?4:6)}</i></div>`;
 }
 function pages(){
   const d=svcDate(),ds=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),wd=d.toLocaleDateString('en-US',{weekday:'long'});
@@ -170,8 +176,11 @@ function pages(){
     return `<div class="r"><span class="rn">${roman(i+1)}.</span><div><b>${esc(o.label)}</b>${s?` - <em>${esc(s)}</em>`:''}</div><div class="p">${esc(o.person)}</div></div>${nt}`}).join('')+`</div>`)+`<i class="num">2</i></div>`;
   P.p3=songPage(0,'L');P.p4=songPage(1,'R');P.p6=songPage(2,'R');P.p9=songPage(3,'L');
   const c=D.creed||{};
-  P.p5=`<div class="pg L cr ${hid('creed')?'':'ln'}">`+(hid('creed')?'':`<div class="sh"><div class="lb">Confession of Faith</div><div class="tt">${esc(c.title)}</div></div>
-   <div class="ly" style="white-space:pre-line;top:138px;width:300px;columns:2;column-gap:2px;left:56px;width:560px">${esc(c.text)}</div><div class="ft" style="bottom:70px">${esc(c.footnote)}</div>`)+`<i class="num">5</i></div>`;
+  const cat=D.catechism||{},ci=A(cat.items),showC=!hid('creed'),showT=!hid('catechism')&&ci.length>0;
+  const cH=showT?430:690,ctTop=showC?606:70;
+  P.p5=`<div class="pg L cr ${showC||showT?'ln':''}">`+(showC?`<div class="sh"><div class="lb">Confession of Faith</div><div class="tt">${esc(c.title)}</div></div>
+   <div class="ly" data-fit="17" style="white-space:pre-line;top:138px;left:56px;width:560px;height:${cH}px">${esc(c.text)}</div><div class="ft" style="top:${138+cH+6}px;bottom:auto;right:auto">${esc(c.footnote)}</div>`:'')+
+   (showT?`<div class="ct" data-fit="${showC?15:17}" data-kind="box" style="top:${ctTop}px;height:${924-ctTop-50}px"><div class="cl">The New City Catechism</div>${ci.map(q=>`<div class="qa"><div class="qn">Question #${esc(q.num)}:</div><div class="qq">${esc(q.q)}</div><div class="qb">${esc(q.a)}</div></div>`).join('')}<div class="cf">${esc(cat.credit)}</div></div>`:'')+`<i class="num">5</i></div>`;
   const g=D.giving||{},pl=D.plant||{};
   P.p7=`<div class="pg L gv">`+(hid('giving')?'':`<h2>${esc(g.title)}</h2>${img(im.giveQr,'q')}<div class="t1">${md(g.text)}</div><div class="t2">${md(g.thanks)}</div>`)+
    (hid('giving')||hid('plant')?'':'<div class="dot" style="left:50px;top:362px;width:555px"></div>')+
@@ -188,11 +197,17 @@ function pages(){
 }
 function render(){
   if(!D){document.getElementById('app').innerHTML='<div id="msg">No bulletin published yet. Open edit.html and save one.</div>';return}
+  D.songs=Object.assign({},D.songs||{},LIB);
   const P=pages();
   const sp=[['back','cover'],['p1','p10'],['p9','p2'],['p3','p8'],['p7','p4'],['p5','p6']];
   document.getElementById('app').innerHTML=sp.map(([a,b])=>`<div class="w"><div class="s">${P[a]}${P[b]}</div></div>`).join('');
-  fit();
+  fit();fitAll();
 }
+function fitAll(){document.querySelectorAll('[data-fit]').forEach(el=>{
+  let s=+el.dataset.fit||17;el.style.fontSize=s+'px';
+  const over=()=>el.dataset.kind==='box'?el.scrollHeight>el.clientHeight+1:el.scrollWidth>el.clientWidth+1;
+  while(over()&&s>7){s-=.25;el.style.fontSize=s+'px'}})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 function fit(){
   const k=Math.min(1,(innerWidth-16)/1308);
   document.querySelectorAll('.w').forEach(w=>{w.style.width=1308*k+'px';w.style.height=924*k+'px';w.firstChild.style.transform=`scale(${k})`});
@@ -200,7 +215,7 @@ function fit(){
 addEventListener('resize',fit);
 try{
   firebase.initializeApp(firebaseConfig);
-  firebase.database().ref('bulletin').on('value',s=>{D=s.val();render()},e=>{document.getElementById('app').innerHTML='<div id="msg">Could not read Firebase: '+esc(e.message)+'</div>'});
+  const db=firebase.database();db.ref('songs').on('value',s=>{LIB=s.val()||{};render()});db.ref('bulletin').on('value',s=>{D=s.val();render()},e=>{document.getElementById('app').innerHTML='<div id="msg">Could not read Firebase: '+esc(e.message)+'</div>'});
 }catch(e){document.getElementById('app').innerHTML='<div id="msg">Add your Firebase config at the top of this file.</div>'}
 setInterval(()=>D&&render(),60000); // keeps the auto date fresh past midnight
 </script></body></html>

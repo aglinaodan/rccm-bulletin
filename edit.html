@@ -4,41 +4,168 @@
 <title>Bulletin Editor</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--m:#701117}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;background:#f4f1f1;color:#222;font-size:14px}
-header{position:sticky;top:0;z-index:5;background:var(--m);color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-header h1{font-size:17px;font-weight:600;margin:0;flex:1}
-header a{color:#fff;font-size:13px}
-#st{font-size:13px;opacity:.9}
-main{max-width:900px;margin:16px auto;padding:0 14px 80px}
-details{background:#fff;border:1px solid #e3dcdc;border-radius:8px;margin-bottom:10px}
-summary{padding:12px 16px;font-weight:600;cursor:pointer;color:var(--m)}
-.bd{padding:4px 16px 16px;display:grid;gap:10px}
-label{display:grid;gap:4px;font-size:12px;color:#555;font-weight:600}
-input,textarea,select{font:inherit;font-weight:400;color:#222;padding:8px 10px;border:1px solid #cfc7c7;border-radius:6px;width:100%;background:#fff}
-textarea{resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{border:1px solid #e3dcdc;border-radius:6px;padding:10px;display:grid;gap:8px;background:#fcfafa}
-.item .row3{display:grid;grid-template-columns:70px 1fr 1fr;gap:8px}
-.ck{display:flex;gap:8px;align-items:center;font-weight:400;font-size:13px;color:#444}.ck input{width:auto}
-button{font:inherit;font-weight:600;border:1px solid var(--m);background:#fff;color:var(--m);border-radius:6px;padding:7px 12px;cursor:pointer}
-button.p{background:var(--m);color:#fff}button.x{border-color:#bbb;color:#777;padding:5px 9px}
-button.p:disabled{opacity:.5}
-.bar{display:flex;gap:6px;flex-wrap:wrap}
-.warn{background:#fff4e5;border:1px solid #f0c987;padding:8px 10px;border-radius:6px;font-size:13px}
-.hint{font-size:12px;color:#777;font-weight:400}
-.th{max-height:70px;max-width:160px;border:1px solid #ddd;border-radius:4px;background:#fff}
-.imgs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-@media(max-width:600px){.row{grid-template-columns:1fr}.item .row3{grid-template-columns:1fr}}
+
+:root{--m:#701117;--t:#222}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(--t)}
+.w{margin:10px auto;overflow:hidden}
+.s{width:1308px;height:924px;display:flex;background:#fff;transform-origin:0 0;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.pg{width:654px;height:924px;position:relative;overflow:hidden}
+.num{position:absolute;bottom:22px;font-size:12px;font-style:normal}
+.L .num{left:12px}.R .num{right:24px}
+.ln::before{content:"";position:absolute;top:68px;bottom:0;width:3px;background:var(--m)}
+.L.ln::before{left:44px}.R.ln::before{left:46px}
+.sh{position:absolute;top:70px;left:var(--pl);right:30px}
+.L{--pl:56px}.R{--pl:69px}
+.sh .lb{font-weight:700;color:var(--m);font-size:17px}
+.sh .tt{font-weight:300;font-size:30px;letter-spacing:-.3px;margin-top:2px}
+.ly{position:absolute;top:150px;left:var(--pl);width:585px;height:690px;columns:2;column-gap:14px;column-fill:auto;font-size:17px;line-height:1.376}
+.ly div{min-height:1.376em}.ly b{font-weight:700}
+.ft{position:absolute;bottom:26px;left:var(--pl);right:30px;font-size:12px;line-height:1.35;color:#777}
+.dot{border-top:2px dotted #e6c3c7;position:absolute}
+.mt{color:var(--m);font-weight:300}
+/* back cover */
+.bk .abs{position:absolute}
+.bk h2{font-weight:300;font-size:29px;letter-spacing:-.6px;color:var(--m)}
+.bk p{font-size:15.5px;line-height:23px;color:#555;text-align:justify;font-weight:300;margin-bottom:23px}
+.ic{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;height:34px;margin-bottom:6px}
+.ic i{width:34px;height:34px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center}
+.ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2}
+.cap{font-size:11.5px;color:#555;text-align:center;line-height:1.35}
+.pl{display:flex;gap:14px;align-items:center}.pl img{height:42px;max-width:130px;object-fit:contain}
+/* cover */
+.cv .tag{position:absolute;left:51px;top:245px;width:480px;font-weight:300;font-size:63px;line-height:1.02;letter-spacing:-2.6px}
+.cv .logo{position:absolute;left:66px;top:100px;width:195px}
+.cv .sv{position:absolute;left:56px;top:655px;border-left:7px solid var(--m);padding-left:17px;height:185px;width:420px}
+.sv .a{color:var(--m);font-weight:700;font-size:27px;line-height:30px}
+.sv .b{font-weight:300;font-size:30px;line-height:36px;color:#444}
+.sv .c{font-weight:700;font-size:21px;margin-top:2px;padding-bottom:14px;border-bottom:2px dotted var(--m);min-width:310px;display:inline-block;white-space:nowrap}
+.sv .d{display:flex;gap:10px;margin-top:20px;font-weight:300;font-size:18.5px;line-height:23px;color:#333}
+.sv .d svg{width:26px;flex:none}
+/* welcome */
+.wl h1{position:absolute;left:35px;top:80px;font-weight:400;font-size:24px;letter-spacing:5.5px;color:var(--m);line-height:1.5}
+.wl .rule{position:absolute;left:35px;top:148px;width:85px;border-top:2px solid var(--m)}
+.wl .bd{position:absolute;left:35px;top:170px;width:586px;font-size:14.2px;line-height:22px;text-align:justify;font-weight:300}
+.wl .gl{position:absolute;left:35px;top:565px;color:var(--m);font-size:20px;font-weight:300}
+.wl .pa{position:absolute;left:35px;top:600px;display:flex;gap:22px;align-items:center}
+.wl .pa img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid #2c6b5f}
+.wl .pa .n{letter-spacing:5.5px;font-weight:300;font-size:21px}.wl .pa .r{font-size:12.5px;line-height:15px}
+.wl .rm{position:absolute;left:35px;top:722px;width:590px}
+.wl .rm h3{font-weight:300;font-size:20px;letter-spacing:2px;margin-bottom:12px}
+.wl li{font-size:13px;letter-spacing:1.3px;line-height:21px;font-weight:300;margin-left:18px}
+
+.ct{position:absolute;left:var(--pl);right:30px;font-size:17px;line-height:1.38;overflow:visible}
+.ct .cl{font-weight:700;color:var(--m);font-size:1em;margin-bottom:.5em}
+.ct .qa{position:relative;margin-bottom:.8em}.ct .qn{font-weight:700;color:var(--m)}
+.ct .qq{font-weight:300;font-size:1.35em;line-height:1.2;letter-spacing:-.3px;margin:.1em 0 .3em}
+.ct .qb{font-weight:300;white-space:pre-line}.ct .cf{font-size:.7em;color:#777;line-height:1.35;margin-top:.6em}
+/* order */
+.od h1{position:absolute;right:34px;top:58px;font-weight:300;font-size:33px;color:#666;letter-spacing:.5px}.od h1 b{font-weight:700}
+.od .rows{position:absolute;left:0;right:0;top:122px}
+.od .r{position:relative;padding-left:70px;padding-right:22px;height:39px;display:flex;align-items:center;justify-content:space-between;font-size:16.5px}
+.od .rn{position:absolute;left:0;width:48px;text-align:right;font-weight:300;font-size:19px;color:#555}
+.od em{color:var(--m);font-weight:400}.od .r b{font-weight:700}.od .p{font-weight:300;white-space:nowrap}
+.od .nt{padding-left:70px;font-size:11.5px;color:#777;line-height:15px;margin:-4px 0 10px}
+.od.ln::before{left:58px;top:122px}
+/* creed */
+.cr .ly{height:690px}
+/* giving */
+.gv h2{position:absolute;left:50px;top:70px;font-weight:300;font-size:38px;letter-spacing:-1px}
+.gv .q{position:absolute;left:52px;top:130px;width:160px;height:213px;object-fit:contain}
+.gv .t1{position:absolute;left:235px;top:138px;font-size:18px;font-weight:300;line-height:24px;width:230px}
+.gv .t2{position:absolute;left:237px;top:283px;font-size:18px;font-weight:300;line-height:24px;color:#555;width:220px}
+.gv .pt{position:absolute;left:50px;top:388px;font-size:40px;font-weight:300;line-height:1.1;letter-spacing:-1.2px}.pt b{font-weight:700;color:var(--m)}
+.gv .mp{position:absolute;left:50px;top:499px;width:350px;height:335px;object-fit:cover}
+.gv .px{position:absolute;left:414px;top:500px;width:215px;font-size:14.5px;line-height:21px;font-weight:300}.px b{font-weight:700}
+/* notes */
+.nb h1{position:absolute;right:34px;top:60px;font-weight:300;font-size:29px;color:#555;letter-spacing:.5px}.nb h1 b{font-weight:700;color:#444}
+.nb .ls{position:absolute;left:48px;right:40px;top:104px}
+.nb .ls div{height:24.65px;border-bottom:1px dotted #333}
+.nb .qb{position:absolute;left:50px;top:700px;display:flex;gap:6px;right:40px}
+.nb .qc{width:150px;font-size:12.5px;line-height:14px}
+.nb .qc img{width:150px;height:140px;object-fit:contain;display:block;margin-bottom:6px;padding:12px;border:0}
+.nb .qb .ls2{flex:1}.nb .ls2 div{height:24.65px;border-bottom:1px dotted #333}
+/* announcements */
+.an{border-left:0}
+.an::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:3px;background:var(--m)}
+.an .hl{position:absolute;left:49px;right:0;border-top:2px solid var(--m)}
+.an .dx{position:absolute;left:69px;top:58px;right:34px;display:flex;justify-content:space-between}
+.dx .a{font-weight:700;color:var(--m);font-size:17px}.dx .b{font-weight:300;font-size:26px;letter-spacing:-.3px}
+.dx .c{text-align:right;font-weight:300;font-size:16.5px;line-height:24px}
+.an h2{position:absolute;right:34px;top:214px;color:var(--m);font-weight:700;font-size:25px}
+.an .al{position:absolute;left:69px;top:249px;width:560px}
+.al .l{color:var(--m);font-size:18px;font-weight:300}.al .h{font-size:27px;font-weight:300;line-height:30px;letter-spacing:-.3px}.al .d{font-size:16px;font-weight:300;margin-bottom:16px}
+.an .bt{position:absolute;left:69px;top:545px;color:var(--m);font-weight:300;font-size:28px;letter-spacing:-.5px;line-height:30px}
+.an .bt small{display:block;font-size:17px;letter-spacing:0}
+.an .gr{position:absolute;left:69px;top:610px;width:410px;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.gr .c{font-weight:300;font-size:27px;line-height:30px;letter-spacing:-.4px}.gr .t{font-size:16.5px;font-weight:400}.gr .k{font-size:14.5px;color:#888;line-height:15px;font-weight:300;height:46px}
+.an .gq{position:absolute;left:487px;top:710px;width:110px;border-left:3px solid var(--m);padding-left:7px;font-size:11.5px;line-height:13px;color:#555}
+.an .gq img{width:122px;display:block;margin:0 0 6px -8px}
+.bar{position:fixed;right:14px;bottom:14px;z-index:9}
+.bar button{background:var(--m);color:#fff;border:0;border-radius:20px;padding:10px 18px;font:600 14px Inter,sans-serif;cursor:pointer}
+#msg{text-align:center;padding:60px 20px;color:#666}
+@page{size:1308px 924px;margin:0}
+@media print{body{background:#fff}.w{margin:0!important;width:1308px!important;height:924px!important;break-after:page}.s{transform:none!important;box-shadow:none}.bar{display:none}}
+
+/* ---- editor additions ---- */
+body{background:#ddd7d7}
+.hd{position:sticky;top:0;z-index:50;background:var(--m);color:#fff;padding:9px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hd h1{font-size:16px;font-weight:600;flex:1;min-width:150px}.hd small{display:block;font-weight:300;font-size:11.5px;opacity:.85}
+.hd button,.hd a{font:600 13px Inter,sans-serif;border:1px solid #fff;background:transparent;color:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;text-decoration:none}
+.hd button.p{background:#fff;color:var(--m)}.hd button:disabled{opacity:.5}
+#st{font-size:12.5px;opacity:.9}
+.tb{margin:16px auto 5px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px;color:#555}
+.tb b{color:var(--m)}.tb label{display:flex;gap:5px;align-items:center;cursor:pointer}.tb input[type=date]{font:inherit;padding:3px 6px}
+.ed{outline:none;cursor:text;border-radius:3px;transition:background .12s}
+.ed:hover{background:rgba(112,17,23,.08)}.ed:focus{background:rgba(112,17,23,.1);box-shadow:0 0 0 2px rgba(112,17,23,.4)}
+.ed:empty::before{content:attr(data-ph);color:#c4a9ac;font-weight:300}
+div.ed{display:block}.pw{white-space:pre-wrap}
+.up{border:2px dashed #cba;color:#a77;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;min-height:60px;background:rgba(112,17,23,.04)}
+.upi{cursor:pointer;outline-offset:2px}.upi:hover{outline:2px solid rgba(112,17,23,.4)}
+.ctl{position:absolute;right:6px;top:-9px;display:none;gap:3px;z-index:6}
+.ctl button,.addb{font:600 11px Inter,sans-serif;border:1px solid var(--m);background:#fff;color:var(--m);border-radius:4px;padding:2px 6px;cursor:pointer}
+.qa:hover>.ctl,.r:hover>.ctl,.rli:hover>.ctl,.an-i:hover>.ctl,.gi:hover>.ctl,.pw2:hover>.ctl{display:flex}
+.addb{margin:6px 6px 0 0;font-size:12px;padding:4px 9px}
+.od .r{overflow:visible}.od .r>div:nth-child(2){flex:1}
+.od select.sp,.stl select{font:italic 16px Inter,sans-serif;color:var(--m);border:1px dashed rgba(112,17,23,.5);background:#fff;border-radius:4px;padding:2px 4px;max-width:300px}
+.refw.e{display:none}.r:hover .refw.e{display:inline;opacity:.55}
+.od .ed:empty::before{color:transparent}.od .r:hover .ed:empty::before{color:#c4a9ac}
+.od .ed.s1{min-width:30px;display:inline-block}
+.stl{position:absolute;top:12px;left:var(--pl);right:30px;display:flex;gap:6px;z-index:5;align-items:center}
+.stl select{flex:1;font-style:normal;font-size:14px;color:#222}
+.stl button{font:600 12px Inter,sans-serif;border:1px solid var(--m);background:#fff;color:var(--m);border-radius:5px;padding:5px 9px;cursor:pointer}
+.msg2{position:absolute;top:150px;left:var(--pl);right:30px;border:2px dashed #cba;color:#a77;padding:30px;text-align:center;font-size:15px}
+.wl .pa .n .ed{letter-spacing:16.9px;text-transform:uppercase}
+.wl li{margin-bottom:0;position:relative}.rli{position:relative}
+.an-i,.gi{position:relative}
+.pw2{position:relative;display:inline-block}.pw2 .ctl{top:-8px;right:-6px}
+.bk .pl .up{height:42px;width:110px;min-height:0}
+.cv .logo.up{height:80px;width:195px}
+.gv .q.up{width:160px;height:213px}.gv .mp.up{width:350px;height:335px}
+.wl .pa .up{width:66px;height:66px;min-height:0;border-radius:50%;font-size:10px}
+.nb .qc img,.gq img,.bk img[data-qr]{cursor:pointer}
+.nb .qc img{padding:0}
+dialog{border:0;border-radius:10px;padding:20px;width:min(640px,94vw);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog label{display:grid;gap:4px;font:600 12px Inter,sans-serif;color:#555;margin-bottom:10px}
+dialog input,dialog textarea{font:14px Inter,sans-serif;padding:8px;border:1px solid #ccc;border-radius:6px;width:100%}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+dialog button{font:600 13px Inter,sans-serif;border:1px solid var(--m);background:#fff;color:var(--m);border-radius:6px;padding:8px 14px;cursor:pointer}
+dialog button.p{background:var(--m);color:#fff}
+.tip{max-width:1308px;margin:10px auto 0;font-size:13px;color:#555;padding:0 8px}
+@media print{.hd,.tb,.tip,.ctl,.stl,.addb{display:none!important}}
 </style></head><body>
-<header><h1>Bulletin Editor</h1><span id="st">Loading…</span><a href="index.html" target="_blank">Open bulletin</a><button class="p" data-act="save" id="sv">Save to Firebase</button></header>
-<main id="app"></main>
+<div class="hd"><h1>Bulletin Editor<small>Click any text on the pages to edit it</small></h1><span id="st">Loading…</span>
+<button data-act="newsong">+ New song</button><button data-act="sample">Load PDF sample</button><a href="index.html" target="_blank">Open bulletin</a><button class="p" data-act="save" id="sv">Save to Firebase</button></div>
+<div id="app"></div>
+<dialog id="dg"><h3 style="color:#701117;margin-bottom:12px">Song</h3>
+<label>Title<input id="sT"></label><label>Songwriters<input id="sW"></label>
+<label>Footer credit <span style="font-weight:400">(optional: replaces "Songwriters: …" with your own text, e.g. words, music and copyright line)</span><textarea id="sR" rows="3"></textarea></label>
+<label>Lyrics <span style="font-weight:400">(put [Verse 1], [Chorus] etc. on their own line to make them bold)</span><textarea id="sL" rows="16"></textarea></label>
+<div class="row"><button id="sD" style="margin-right:auto;border-color:#b33;color:#b33">Delete song</button><button id="sC">Cancel</button><button class="p" id="sS">Save to song library</button></div></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// ===== PASTE YOUR FIREBASE CONFIG (same in index.html) =====
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyA0wwmtiMyHM6jKvR-ijH0Ba1P2KZjBlVY",
   authDomain: "rccm-bulletin.firebaseapp.com",
@@ -49,8 +176,25 @@ const firebaseConfig = {
   appId: "1:258941156964:web:94480b283edb27339be971",
   measurementId: "G-FC8V1D0GTN"
 };
-// ===========================================================
-const DEFAULT={
+const KEYS=['contact','partners','welcome','doxology','announcements','groups','order','notes','giving','plant','creed','catechism'];
+document.head.insertAdjacentHTML('beforeend','<style>'+KEYS.map(k=>`.hid-${k} .k-${k}{opacity:.18}`).join('')+'</style>');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const A=x=>Array.isArray(x)?x.filter(Boolean):Object.values(x||{});
+const qr=u=>u?`https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=${encodeURIComponent(u)}`:'';
+const roman=n=>{let r='';[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,s])=>{while(n>=v){r+=s;n-=v}});return r};
+const $=id=>document.getElementById(id);
+const uid=()=>'s'+Math.random().toString(36).slice(2,8);
+let D,LIB={},db,dirty=false;
+const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],D);
+const set=(p,v)=>{const a=p.split('.');let o=D;while(a.length>1){const k=a.shift();o=o[k]??={}}o[a[0]]=v;mark()};
+const mark=()=>{dirty=true;$('st').textContent='Unsaved changes'};
+const hid=k=>D.hidden&&D.hidden[k];
+// ---------- sample data from the PDF (lyrics and creed text are placeholders) ----------
+const PH="[Verse 1]\nPaste the lyrics here, one line per row.\n\n[Chorus]\nPut section names like [Chorus] on their own line.";
+const SAMPLE_SONGS={gtf:{title:'Great Is Thy Faithfulness',writers:'Shane Corey Barnard / Bethany Joy Barnard',lyrics:PH},oco:{title:'O Come, O Come, Emmanuel',writers:'Lari Goss',lyrics:PH},tiog:{title:'There Is One Gospel',writers:'Jonny Robinson & Rich Thompson',lyrics:PH},agbc:{title:'All Glory Be to Christ',writers:'Dustin Kensrue',lyrics:PH},mwn:{title:'My Worth Is Not in What I Own',writers:'',credit:'Words and Music by Keith Getty, Kristyn Getty, and Graham Kendrick\n© 2014 Getty Music Publishing (BMI) / Make Way Music (PRS) (admin. by Music Services / CapitolCMGPublishing.com)',lyrics:PH},lms:{title:'The Lord Is My Salvation',writers:'Nathan Nockels / Jonas Myrin / Keith Getty / Kristyn Getty',lyrics:PH}};
+const CAT_CREDIT='Developed and Adapted by Timothy Keller and Sam Shammas, under the auspices of Redeemer Presbyterian Church and The Gospel Coalition.';
+const sample=()=>({
  time:'10:00 AM',dateOverride:'',serviceName:'Worship service',
  tagline:'Gathering around the Word of God, Preaching the Gospel of Christ to the City.',
  venue:'Roof Deck, G Square Residences,\nJulio Nakpil St., cor. Taft Avenue\nMalate, Manila',
@@ -63,115 +207,196 @@ const DEFAULT={
  announcements:[{label:'Sunday Service Series',title:'5 Psalms for Christmas',detail:'10AM |  GSquare Residences Roofdeck'},{label:'Sunday School',title:'The Book of Revelation',detail:'2PM | After Sunday Service'},{label:'Wednesday Bible Study',title:'Hebrews: Jesus is Better',detail:'7:00PM - 9:00PM, GSquare - Gym Area'}],
  groups:[{city:'Makati',when:'Thursday | 7:15PM',contacts:'Ptr. John Hofileña / Jomar Policarpio'},{city:'Quezon City',when:'Thursday | 7:00PM',contacts:'Cjay Del Prado'},{city:'Taft, Manila',when:'Friday | 7:00PM',contacts:'Ezekiel Florencio / Bernard Glenn Sicat'},{city:'Paco, Manila',when:'Friday | 6:30PM',contacts:'Hans Zambales / Bonn Mendoza'},{city:'Pasig/Manda',when:'Friday | 7:00PM',contacts:'JR Buenconsejo / Charlou Abulencia'},{city:'BGC, Taguig',when:'Tuesday | 6:00PM',contacts:'Astro Albania'}],
  groupsQr:'',prayerQr:'',prayerCaption:'How can we pray for you? Send a prayer request here.',
- songs:{s1:{title:'Great Is Thy Faithfulness',writers:'Shane Corey Barnard / Bethany Joy Barnard',lyrics:''},s2:{title:'O Come, O Come, Emmanuel',writers:'Lari Goss',lyrics:''},s3:{title:'There Is One Gospel',writers:'Jonny Robinson & Rich Thompson',lyrics:''},s4:{title:'All Glory Be to Christ',writers:'Dustin Kensrue',lyrics:''}},
  order:[
   {kind:'text',label:'Call to Worship',ref:'Lamentations 3:21-26',person:'Bro. Astro Albania'},
-  {kind:'song',label:'Hymn/Song of Adoration',songId:'s1'},
+  {kind:'song',label:'Hymn/Song of Adoration',songId:'gtf'},
   {kind:'text',label:'Prayer of Praise',person:'Bro. Astro Albania'},
   {kind:'text',label:'Call to Confession',ref:'Psalm 78:32-39',person:'Bro. Astro Albania'},
-  {kind:'song',label:'Hymn/Song of Confession',songId:'s2'},
+  {kind:'song',label:'Hymn/Song of Confession',songId:'oco'},
   {kind:'text',label:'Prayer of Confession',person:'Bro. Astro Albania'},
   {kind:'text',label:'Assurance of Forgiveness',ref:'Gal 4:4-7',person:'Bro. Astro Albania'},
-  {kind:'song',label:'Hymn/Song of Thanks',songId:'s3'},
+  {kind:'song',label:'Hymn/Song of Thanks',songId:'tiog'},
   {kind:'text',label:'Offertory',person:'Bro. Astro Albania'},
   {kind:'text',label:'Prayer of Petition',person:'EIT C-jay Indiongco'},
   {kind:'text',label:'Scripture Reading',ref:'Psalm 89:1-4, 19-37, 52',note:'Reader: This is the Word of the Lord. (Ito ang Salita ng Panginoon.)\nResponse: Thanks be to God. (Salamat sa Diyos.)'},
   {kind:'text',label:'Message',ref:'Advent 2: Promise',person:'EIT Mil Matienzo'},
-  {kind:'song',label:'Hymn/Song of Response',songId:'s4'},
+  {kind:'song',label:'Hymn/Song of Response',songId:'agbc'},
   {kind:'text',label:'The Lord’s Table',person:'Ptr. Julius Berdan'},
   {kind:'text',label:'Benediction & Doxology',person:'Ptr. Julius Berdan'},
   {kind:'text',label:'Announcements',person:'Bro. Astro Albania'}],
- creed:{title:'Nicene Creed',text:'',footnote:'Nicene Creed (A.D. 325; revised at Constantinople, A.D. 381). Modern English translation.'},
+ creed:{title:'Nicene Creed',text:'Paste the creed text here.\nLine breaks are kept.',footnote:'Nicene Creed (A.D. 325; revised at Constantinople, A.D. 381). Modern English translation.'},
  giving:{title:'To support our ministry:',text:'Scan the QR code to give\nvia digital transfer.',thanks:'Thank you for partnering\nwith us in the gospel.'},
  plant:{title:"We’re praying for a\n**church plant** in Pasay City.",text:"**One church alone cannot reach Metro Manila with the gospel.**\n\nWe long to see more gospel-centered churches planted across our city. By God's grace, we are currently preparing to plant a church in Pasay City, near the airport area.\n\nPlease pray with us for this work. If you would like to learn more or partner with us, we'd love to talk with you."},
+ catechism:{items:[{num:'1',q:'What is our only hope in life and death?',a:'Paste the answer here.'}],credit:CAT_CREDIT},
  images:{logo:'',pastor:'',giveQr:'',map:'',partners:[]},hidden:{}
-};
-const A=x=>Array.isArray(x)?x.filter(Boolean):Object.values(x||{});
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D,db,dirty=false;
-const $=id=>document.getElementById(id);
-const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],D);
-const set=(p,v)=>{const a=p.split('.');let o=D;while(a.length>1){const k=a.shift();o=o[k]??={}}o[a[0]]=v;mark()};
-const mark=()=>{dirty=true;$('st').textContent='Unsaved changes'};
-const uid=()=>'s'+Math.random().toString(36).slice(2,8);
-// field builders
-const f=(p,l,o={})=>{const v=get(p)??'';const lines=o.lines?' data-lines="1"':'';
-  return o.area?`<label>${l}<textarea data-p="${p}"${lines} rows="${o.rows||3}">${esc(o.lines?A(get(p)).join('\n'):v)}</textarea></label>`
-   :`<label>${l}<input type="${o.type||'text'}" data-p="${p}" value="${esc(v)}"></label>`};
-const hide=k=>`<label class="ck"><input type="checkbox" data-c="hidden.${k}" ${get('hidden.'+k)?'checked':''}> Hide this section in the bulletin</label>`;
-const imgf=(p,l)=>{const v=get(p);return `<div class="imgs"><b style="font-size:12px;color:#555;min-width:90px">${l}</b>${v?`<img class="th" src="${v}">`:''}<input type="file" accept="image/*" data-img="${p}" style="width:auto">${v?`<button class="x" data-act="rmimg" data-p="${p}">Remove</button>`:''}</div>`};
-const sec=(t,b,open)=>`<details ${open?'open':''}><summary>${t}</summary><div class="bd">${b}</div></details>`;
-function view(){
-  const songs=D.songs||{},ord=A(D.order),ns=ord.filter(o=>o.kind==='song').length;
-  const opts=sel=>`<option value="">— pick a saved song —</option>`+Object.entries(songs).map(([id,s])=>`<option value="${id}" ${id===sel?'selected':''}>${esc(s.title||'(untitled)')}</option>`).join('');
-  const open=[...document.querySelectorAll('details')].map(d=>d.open);
-  $('app').innerHTML=
-  sec('Service details',`<div class="row">${f('dateOverride','Date override (leave empty to auto-use the coming Sunday)',{type:'date'})}${f('time','Time')}</div>
-   <div class="hint">The date follows the next Sunday (Manila time) automatically. Today counts on Sunday itself.</div>
-   ${f('serviceName','Service name')}${f('tagline','Cover tagline',{area:1})}${f('venue','Venue (one line per row)',{area:1})}${imgf('images.logo','Cover logo')}`,1)+
-  sec('Order of service',`${ns>4?'<div class="warn">The booklet has 4 song pages. Only the first 4 songs in the order are printed.</div>':''}`+
-   ord.map((o,i)=>`<div class="item"><div class="bar"><b style="flex:1;color:#555">#${i+1}</b><button class="x" data-act="up" data-i="${i}">↑</button><button class="x" data-act="dn" data-i="${i}">↓</button><button class="x" data-act="delo" data-i="${i}">Delete</button></div>
-    <div class="row"><label>Type<select data-p="order.${i}.kind"><option value="text" ${o.kind!=='song'?'selected':''}>Text item</option><option value="song" ${o.kind==='song'?'selected':''}>Song</option></select></label>${f(`order.${i}.label`,'Label (e.g. Call to Worship)')}</div>
-    ${o.kind==='song'?`<label>Song<select data-p="order.${i}.songId" data-redraw="1">${opts(o.songId)}</select></label>`
-     :`<div class="row">${f(`order.${i}.ref`,'Scripture / title (shown in red italic)')}${f(`order.${i}.person`,'Person')}</div>${f(`order.${i}.note`,'Small note under the row (optional)',{area:1,rows:2})}`}
-    ${o.kind==='song'?'':''}</div>`).join('')+
-   `<div class="bar"><button data-act="addo">+ Add text item</button><button data-act="addos">+ Add song item</button></div>
-   <div class="hint">For song items, the person column stays empty as in the printed bulletin.</div>${hide('order')}`,1)+
-  sec('Song library',`<div class="hint">Songs saved here can be picked in the order of service. Lyrics: use [Verse 1], [Chorus] etc. on their own line to make bold headings.</div>`+
-   Object.entries(songs).map(([id,s])=>`<div class="item"><div class="bar"><b style="flex:1;color:#555">${esc(s.title||'(untitled)')}</b><button class="x" data-act="dels" data-id="${id}">Delete</button></div>
-    <div class="row">${f(`songs.${id}.title`,'Title')}${f(`songs.${id}.writers`,'Songwriters')}</div>${f(`songs.${id}.lyrics`,'Lyrics',{area:1,rows:10})}</div>`).join('')+
-   `<button data-act="adds">+ New song</button>`)+
-  sec('Welcome page',`${f('welcome','Welcome letter',{area:1,rows:12})}<div class="row">${f('pastorName','Pastor name')}${f('pastorRole','Title (2 lines)',{area:1,rows:2})}</div>${imgf('images.pastor','Pastor photo')}
-   ${f('reminders','Reminders (one per line, **bold** supported)',{area:1,rows:6,lines:1})}${hide('welcome')}`)+
-  sec('Doxology & announcements',`${f('doxology.title','Doxology title')}${f('doxology.text','Doxology text',{area:1,rows:5})}${hide('doxology')}<hr>`+
-   A(D.announcements).map((a,i)=>`<div class="item"><div class="bar"><b style="flex:1;color:#555">Announcement ${i+1}</b><button class="x" data-act="dela" data-i="${i}">Delete</button></div>${f(`announcements.${i}.label`,'Small label')}${f(`announcements.${i}.title`,'Title')}${f(`announcements.${i}.detail`,'Time / place')}</div>`).join('')+
-   `<button data-act="adda">+ Add announcement</button>${hide('announcements')}`)+
-  sec('Bible Reading in the City',A(D.groups).map((g,i)=>`<div class="item"><div class="bar"><b style="flex:1;color:#555">${esc(g.city)}</b><button class="x" data-act="delg" data-i="${i}">Delete</button></div>
-    <div class="row3">${''}<div></div></div><div class="row">${f(`groups.${i}.city`,'Area')}${f(`groups.${i}.when`,'Day | Time')}</div>${f(`groups.${i}.contacts`,'Contact people')}</div>`).join('')+
-   `<button data-act="addg">+ Add group</button>${f('groupsQr','QR link (contact form URL, QR is generated automatically)')}${hide('groups')}`)+
-  sec('Creed',`${f('creed.title','Title')}${f('creed.text','Creed text (line breaks are kept)',{area:1,rows:14})}${f('creed.footnote','Footnote')}${hide('creed')}`)+
-  sec('Giving & church plant',`${f('giving.title','Heading')}${f('giving.text','Instruction text',{area:1,rows:2})}${f('giving.thanks','Thank you text',{area:1,rows:2})}${imgf('images.giveQr','Giving QR image')}
-   <hr>${f('plant.title','Church plant heading (**bold** shows in red)',{area:1,rows:2})}${f('plant.text','Church plant text',{area:1,rows:8})}${imgf('images.map','Map image')}${hide('giving')}${hide('plant')}`)+
-  sec('Notes page',`${f('prayerQr','Prayer request link (QR is generated automatically)')}${f('prayerCaption','QR caption')}${hide('notes')}`)+
-  sec('Back cover',`${f('about','About text (blank line between paragraphs)',{area:1,rows:10})}<div class="row">${f('fb','Facebook text')}${f('fbQr','Facebook QR link')}</div><div class="row">${f('email','Email')}${f('phone','Phone')}</div>${hide('contact')}<hr>
-   <b>Partner logos</b><div class="imgs">${A(D.images.partners).map((s,i)=>`<span><img class="th" src="${s}"><br><button class="x" data-act="delp" data-i="${i}">Remove</button></span>`).join('')}</div><input type="file" accept="image/*" data-img="images.partners" style="width:auto">${hide('partners')}`);
-  document.querySelectorAll('details').forEach((d,i)=>{if(open[i]!==undefined)d.open=open[i]});
+});
+function svcDate(){
+  if(D.dateOverride){const[y,m,d]=D.dateOverride.split('-').map(Number);return new Date(y,m-1,d)}
+  const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));
+  n.setHours(0,0,0,0);n.setDate(n.getDate()+(7-n.getDay())%7);return n;
 }
-// events
-const on=e=>{const t=e.target;
-  if(t.dataset.p){set(t.dataset.p,t.dataset.lines?t.value.split('\n').filter(x=>x.trim()):t.value);if(t.dataset.redraw||t.tagName==='SELECT')view()}
-  else if(t.dataset.c){set(t.dataset.c,t.checked)}};
-document.addEventListener('input',on);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')on(e)});
-document.addEventListener('change',e=>{const t=e.target;if(!t.dataset.img||!t.files[0])return;
-  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-    const u=c.toDataURL('image/png'),p=t.dataset.img;
-    if(p==='images.partners'){const a=A(D.images.partners);a.push(u);D.images.partners=a}else set(p,u);mark();view()};im.src=r.result};r.readAsDataURL(t.files[0])});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
-  const ord=()=>D.order=A(D.order);
-  if(a==='save'){if(!db)return alert('Add your Firebase config at the top of this file.');b.disabled=true;
-    try{await db.ref('bulletin').set(JSON.parse(JSON.stringify(D)));dirty=false;$('st').textContent='Saved '+new Date().toLocaleTimeString()}catch(err){$('st').textContent='Save failed: '+err.message}b.disabled=false;return}
-  if(a==='up'&&i>0){ord();[D.order[i-1],D.order[i]]=[D.order[i],D.order[i-1]]}
-  if(a==='dn'&&i<ord().length-1){[D.order[i+1],D.order[i]]=[D.order[i],D.order[i+1]]}
-  if(a==='delo'){ord().splice(i,1)}
-  if(a==='addo'){ord().push({kind:'text',label:'',ref:'',person:''})}
-  if(a==='addos'){ord().push({kind:'song',label:'Hymn/Song of ',songId:''})}
-  if(a==='adds'){(D.songs??={})[uid()]={title:'New song',writers:'',lyrics:''}}
-  if(a==='dels'){if(!confirm('Delete this song from the library?'))return;delete D.songs[b.dataset.id]}
-  if(a==='adda'){D.announcements=A(D.announcements);D.announcements.push({label:'',title:'',detail:''})}
+const I={
+ f:'<svg viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3H9v9h3v-9h2.5l.5-3H12V6.8c0-.5.3-.8.8-.8H15z" fill="#fff" stroke="none"/></svg>',
+ m:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+ p:'<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+ pin:'<svg viewBox="0 0 24 34"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 34 12 34s12-14 12-22.3C24 5.2 18.6 0 12 0zm0 16a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" fill="#111"/></svg>'
+};
+// ---------- editable field helpers ----------
+// o.md: bold allowed (Ctrl+B) | o.s: single line | o.t: tag | o.c: extra class | o.pw: keep line breaks as typed
+const ed=(p,v,o={})=>{const t=o.t||'span';
+  return `<${t} class="ed${o.pw?' pw':''}${o.c?' '+o.c:''}" contenteditable="true" spellcheck="false" data-p="${p}"${o.md?' data-md="1"':''}${o.s?' data-s="1"':''} data-ph="${o.ph||'Type here'}">${o.md?md(v):esc(v)}</${t}>`};
+const up=(p,cls,ph,st)=>{const v=get(p);return v?`<img class="${cls} upi" src="${v}" data-img="${p}" title="Click to replace" alt="">`:`<div class="up ${cls}" data-img="${p}" style="${st||''}">${ph}</div>`};
+const qrimg=(key,st,cls)=>`<img class="${cls||''}" data-qr="${key}" title="Click to change the link" src="${qr(D[key])||'data:image/gif;base64,R0lGODlhAQABAAAAACw='}" style="${st}" alt="QR">`;
+const songOpts=sel=>Object.entries(LIB).sort((a,b)=>(a[1].title||'').localeCompare(b[1].title||'')).map(([id,s])=>`<option value="${id}"${id===sel?' selected':''}>${esc(s.title||'(untitled)')}</option>`).join('');
+const slots=()=>A(D.order).map((o,i)=>[o,i]).filter(([o])=>o.kind==='song');
+function songPage(n,cls){
+  const sl=slots()[n],num=cls==='L'?(n===0?3:9):(n===1?4:6);
+  if(!sl)return `<div class="pg ${cls}"><div class="msg2">Song page ${num} is empty.<br>Add a song item in the Order of Service to fill it.</div><i class="num">${num}</i></div>`;
+  const o=sl[0],s=LIB[o.songId];
+  const tools=`<div class="stl"><select data-sslot="${n}"><option value="">Choose a saved song…</option>${songOpts(o.songId)}</select>${s?`<button data-act="edits" data-n="${n}">Edit lyrics</button>`:''}<button data-act="newslot" data-n="${n}">+ New</button></div>`;
+  const head=`<div class="sh"><div class="lb">${esc((o.label||'').replace(/Hymn\/Song/i,'Hymn'))}</div><div class="tt">${s?esc(s.title):''}</div></div>`;
+  if(!s)return `<div class="pg ${cls} ln">${tools}${head}<div class="msg2">Pick a saved song from the dropdown above.</div><i class="num">${num}</i></div>`;
+  const ly=String(s.lyrics||'').split('\n').map(l=>/^\s*\[.*\]\s*$/.test(l)?`<div><b>${esc(l.trim())}</b></div>`:`<div>${esc(l)}</div>`).join('');
+  return `<div class="pg ${cls} ln">${tools}${head}<div class="ly" data-fit="17">${ly}</div><div class="ft">${s.credit?esc(s.credit).replace(/\n/g,'<br>'):(s.writers?'Songwriters: '+esc(s.writers):'')}</div><i class="num">${num}</i></div>`;
+}
+const ctl=(...b)=>`<div class="ctl">${b.join('')}</div>`;
+const bt=(a,l,i)=>`<button data-act="${a}" data-i="${i}">${l}</button>`;
+function pages(){
+  const d=svcDate(),ds=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),wd=d.toLocaleDateString('en-US',{weekday:'long'});
+  const P={},im=D.images;
+  P.back=`<div class="pg L bk">
+   <div class="abs k-contact" style="left:43px;top:92px;width:556px"><h2>Redeemer Christian Church Manila (RCCM)</h2></div>
+   <div class="abs k-contact" style="left:43px;top:138px;width:556px"><p>${ed('about',D.about,{t:'div',pw:1,ph:'About the church'})}</p></div>
+   <div class="dot k-contact" style="left:43px;top:495px;width:555px"></div>
+   <div class="abs k-contact" style="left:43px;top:515px"><h2>Get Connected!</h2></div>
+   <div class="abs k-contact" style="left:43px;top:562px">
+    <div class="ic"><i>${I.f}</i>${ed('fb',D.fb,{s:1,ph:'Facebook link'})}</div><div class="ic"><i>${I.m}</i>${ed('email',D.email,{s:1,ph:'Email'})}</div><div class="ic"><i>${I.p}</i>${ed('phone',D.phone,{s:1,ph:'Phone'})}</div></div>
+   <div class="abs k-contact" style="left:452px;top:538px;width:150px">${qrimg('fbQr','width:148px;height:148px;display:block')}<div class="cap" style="margin-top:12px">Or you can scan this QR<br>code for our FB page.</div></div>
+   <div class="dot k-partners" style="left:43px;top:758px;width:555px"></div><div class="abs k-partners" style="left:43px;top:775px"><h2>Partner Organizations</h2></div>
+   <div class="abs pl k-partners" style="left:43px;top:830px">${A(im.partners).map((s,i)=>`<span class="pw2"><img src="${s}" alt="">${ctl(bt('delp','✕',i))}</span>`).join('')}<div class="up" data-img="images.partners">+ Logo</div></div></div>`;
+  P.cover=`<div class="pg R cv">${up('images.logo','logo','Click to upload the church logo')}<div class="tag">${ed('tagline',D.tagline,{s:1,ph:'Tagline'})}</div>
+   <div class="sv"><div class="a">${ed('serviceName',D.serviceName,{s:1,ph:'Service name'})}</div><div class="b">${wd},</div><div class="c">${ds} | ${ed('time',D.time,{s:1,ph:'Time'})}</div>
+   <div class="d">${I.pin}<div>${ed('venue',D.venue,{md:1,t:'div',ph:'Venue'})}</div></div></div></div>`;
+  P.p1=`<div class="pg L wl"><h1 class="k-welcome">WELCOME TO<br>REDEEMER CHRISTIAN CHURCH MANILA!</h1><div class="rule k-welcome"></div>
+   <div class="bd k-welcome">${ed('welcome',D.welcome,{t:'div',pw:1,ph:'Welcome letter'})}</div><div class="gl k-welcome">We’re glad you’re here!</div>
+   <div class="pa k-welcome">${up('images.pastor','','Photo','')}<div><div class="n">${ed('pastorName',D.pastorName,{s:1,ph:'Pastor name'})}</div><div class="r">${ed('pastorRole',D.pastorRole,{md:1,t:'div',ph:'Title'})}</div></div></div>
+   <div class="dot k-welcome" style="left:35px;top:700px;width:586px;border-top-style:dotted"></div>
+   <div class="rm k-welcome"><h3>A few reminders before our service begins:</h3><ul>${A(D.reminders).map((r,i)=>`<li class="rli">${ed('reminders.'+i,r,{md:1,t:'div',ph:'Reminder'})}${ctl(bt('delr','✕',i))}</li>`).join('')}</ul><button class="addb" data-act="addr">+ Reminder</button></div><i class="num">1</i></div>`;
+  const ord=A(D.order);
+  P.p2=`<div class="pg R od ln"><h1 class="k-order">Order of <b>Service</b></h1><div class="rows k-order">`+ord.map((o,i)=>{
+    const song=o.kind==='song';
+    const mid=song?` - <select class="sp" data-sel="${i}"><option value="">Choose a saved song…</option>${songOpts(o.songId)}</select>`
+      :`<span class="refw${o.ref?'':' e'}"> - <em>${ed(`order.${i}.ref`,o.ref,{s:1,ph:'scripture / title'})}</em></span>`;
+    const nt=o.note?`<div class="nt">${ed(`order.${i}.note`,o.note,{pw:1,t:'div',ph:'Note'})}</div>`:'';
+    return `<div class="r"><span class="rn">${roman(i+1)}.</span><div><b>${ed(`order.${i}.label`,o.label,{s:1,ph:'Label'})}</b>${mid}</div>${song?'':`<div class="p">${ed(`order.${i}.person`,o.person,{s:1,ph:'person'})}</div>`}${ctl(bt('up','↑',i),bt('dn','↓',i),song?'':bt('note',o.note?'−note':'+note',i),bt('delo','✕',i))}</div>${nt}`}).join('')+
+   `<div style="padding-left:70px"><button class="addb" data-act="addo">+ Text item</button><button class="addb" data-act="addos">+ Song</button></div></div><i class="num">2</i></div>`;
+  P.p3=songPage(0,'L');P.p4=songPage(1,'R');P.p6=songPage(2,'R');P.p9=songPage(3,'L');
+  const c=D.creed||{};
+  const cat=D.catechism||{items:[]},ci=A(cat.items),showC=!hid('creed'),showT=!hid('catechism');
+  const cH=showT?430:690,ctTop=showC?606:70;
+  P.p5=`<div class="pg L cr ln">`+(showC?`<div class="sh k-creed"><div class="lb">Confession of Faith</div><div class="tt">${ed('creed.title',c.title,{s:1,ph:'Title'})}</div></div>
+   <div class="ly k-creed" data-fit="17" style="top:138px;left:56px;width:560px;height:${cH}px">${ed('creed.text',c.text,{t:'div',pw:1,ph:'Creed text'})}</div><div class="ft k-creed" style="top:${138+cH+6}px;bottom:auto;right:auto">${ed('creed.footnote',c.footnote,{s:1,ph:'Footnote'})}</div>`:'')+
+   (showT?`<div class="ct k-catechism" data-fit="${showC?15:17}" data-kind="box" style="top:${ctTop}px;height:${924-ctTop-50}px"><div class="cl">The New City Catechism</div>${ci.map((q,i)=>`<div class="qa"><div class="qn">Question #${ed(`catechism.items.${i}.num`,q.num,{s:1,ph:'#'})}:</div><div class="qq">${ed(`catechism.items.${i}.q`,q.q,{t:'div',ph:'Question'})}</div><div class="qb">${ed(`catechism.items.${i}.a`,q.a,{t:'div',pw:1,ph:'Answer'})}</div>${ctl(bt('delq','✕',i))}</div>`).join('')}<button class="addb" data-act="addq">+ Question</button><div class="cf">${ed('catechism.credit',cat.credit,{t:'div',ph:'Credit line'})}</div></div>`:'')+`<i class="num">5</i></div>`;
+  const g=D.giving||{},pl=D.plant||{};
+  P.p7=`<div class="pg L gv"><h2 class="k-giving">${ed('giving.title',g.title,{s:1,ph:'Heading'})}</h2>${up('images.giveQr','q k-giving','Click to upload<br>the giving QR')}<div class="t1 k-giving">${ed('giving.text',g.text,{md:1,t:'div',ph:'Instructions'})}</div><div class="t2 k-giving">${ed('giving.thanks',g.thanks,{md:1,t:'div',ph:'Thank you'})}</div>
+   <div class="dot" style="left:50px;top:362px;width:555px"></div>
+   <div class="pt k-plant">${ed('plant.title',pl.title,{md:1,t:'div',ph:'Heading'})}</div>${up('images.map','mp k-plant','Click to upload the map image')}<div class="px k-plant">${ed('plant.text',pl.text,{md:1,t:'div',ph:'Text'})}</div><i class="num">7</i></div>`;
+  P.p8=`<div class="pg R nb"><h1 class="k-notes">REFLECTION <b>NOTES</b></h1><div class="ls k-notes">${'<div></div>'.repeat(23)}</div>
+   <div class="qb k-notes"><div class="qc">${qrimg('prayerQr','width:150px;height:140px;object-fit:contain;display:block;margin-bottom:6px')}${ed('prayerCaption',D.prayerCaption,{s:1,t:'div',ph:'Caption'})}</div><div class="ls2">${'<div></div>'.repeat(6)}</div></div><i class="num">8</i></div>`;
+  P.p10=`<div class="pg R an"><div class="dx k-doxology"><div><div class="a">Doxology</div><div class="b">${ed('doxology.title',(D.doxology||{}).title,{s:1,ph:'Title'})}</div></div><div class="c">${ed('doxology.text',(D.doxology||{}).text,{md:1,t:'div',ph:'Doxology text'})}</div></div>
+   <div class="hl" style="top:200px"></div><h2 class="k-announcements">Announcements</h2><div class="al k-announcements">${A(D.announcements).map((a,i)=>`<div class="an-i"><div class="l">${ed(`announcements.${i}.label`,a.label,{s:1,ph:'Label'})}</div><div class="h">${ed(`announcements.${i}.title`,a.title,{s:1,t:'div',ph:'Title'})}</div><div class="d">${ed(`announcements.${i}.detail`,a.detail,{s:1,t:'div',ph:'Time / place'})}</div>${ctl(bt('dela','✕',i))}</div>`).join('')}<button class="addb" data-act="adda">+ Announcement</button></div>
+   <div class="hl" style="top:527px"></div><div class="bt k-groups">Bible Reading in the City<small>(Schedules and contact people)</small></div>
+   <div class="gr k-groups">${A(D.groups).map((x,i)=>`<div class="gi"><div class="c">${ed(`groups.${i}.city`,x.city,{s:1,t:'div',ph:'Area'})}</div><div class="t">${ed(`groups.${i}.when`,x.when,{s:1,t:'div',ph:'Day | Time'})}</div><div class="k">${ed(`groups.${i}.contacts`,x.contacts,{s:1,t:'div',ph:'Contacts'})}</div>${ctl(bt('delg','✕',i))}</div>`).join('')}<div><button class="addb" data-act="addg">+ Group</button></div></div>
+   <div class="gq k-groups">${qrimg('groupsQr','width:122px;display:block;margin:0 0 6px -8px;min-height:60px')}If you’re interested to join, <b>scan the QR code</b> to contact us.</div><i class="num">10</i></div>`;
+  return P;
+}
+const SP=[['back','cover','Back cover and cover',['contact','partners']],['p1','p10','Welcome page and announcements',['welcome','doxology','announcements','groups']],['p9','p2','Order of service and song 4',['order']],['p3','p8','Song 1 and notes page',['notes']],['p7','p4','Giving, church plant and song 2',['giving','plant']],['p5','p6','Creed, catechism and song 3',['creed','catechism']]];
+const NAMES={contact:'back cover info',partners:'partners',welcome:'welcome letter',doxology:'doxology',announcements:'announcements',groups:'Bible reading groups',order:'order of service',notes:'notes page',giving:'giving',plant:'church plant',creed:'creed',catechism:'New City Catechism'};
+function render(){
+  const P=pages();
+  KEYS.forEach(k=>document.body.classList.toggle('hid-'+k,!!hid(k)));
+  $('app').innerHTML=`<div class="tip">Click any text to edit it. Select text and press Ctrl+B for bold where it is used in the bulletin. Hover over rows to reorder or delete. Click images and QR codes to change them.</div>`+SP.map(([a,b,t,ks],n)=>`<div class="tb"><b>${t}</b>${ks.map(k=>`<label><input type="checkbox" data-c="${k}" ${hid(k)?'checked':''}> Hide ${NAMES[k]}</label>`).join('')}${n===0?`<label>Date <input type="date" data-date value="${D.dateOverride||''}"> <span>${D.dateOverride?'(override)':'(auto: coming Sunday)'}</span></label>`:''}</div><div class="w"><div class="s">${P[a]}${P[b]}</div></div>`).join('');
+  fit();fitAll();
+}
+function fitAll(){document.querySelectorAll('[data-fit]').forEach(el=>{
+  let s=+el.dataset.fit||17;el.style.fontSize=s+'px';
+  const over=()=>el.dataset.kind==='box'?el.scrollHeight>el.clientHeight+1:el.scrollWidth>el.clientWidth+1;
+  while(over()&&s>7){s-=.25;el.style.fontSize=s+'px'}})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+function fit(){
+  const k=Math.min(1,(innerWidth-16)/1308);
+  document.querySelectorAll('.w').forEach(w=>{w.style.width=1308*k+'px';w.style.height=924*k+'px';w.firstChild.style.transform=`scale(${k})`});
+  document.querySelectorAll('.tb,.tip').forEach(t=>t.style.width=1308*k+'px');
+}
+addEventListener('resize',fit);
+// ---------- editing ----------
+function ser(el,bold){let out='';(function w(n){n.childNodes.forEach(c=>{
+  if(c.nodeType===3)out+=c.nodeValue;else if(c.nodeName==='BR')out+='\n';
+  else if(/^(DIV|P)$/.test(c.nodeName)){if(out&&!out.endsWith('\n'))out+='\n';w(c)}
+  else if(bold&&/^(B|STRONG)$/.test(c.nodeName)){out+='**';w(c);out+='**'}else w(c)})})(el);
+  return out.replace(/\u00a0/g,' ').replace(/\n+$/,'')}
+document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('.ed');if(!t)return;set(t.dataset.p,ser(t,!!t.dataset.md));fitAll()});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.ed');
+  if(e.key==='s'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save();return}
+  if(!t)return;if(e.key==='Enter'&&t.dataset.s){e.preventDefault();t.blur()}
+  if((e.key==='b'||e.key==='B')&&(e.ctrlKey||e.metaKey)&&!t.dataset.md)e.preventDefault()});
+document.addEventListener('paste',e=>{const t=e.target.closest&&e.target.closest('.ed');if(!t)return;e.preventDefault();
+  let x=e.clipboardData.getData('text/plain');if(t.dataset.s)x=x.replace(/\s*\n\s*/g,' ');document.execCommand('insertText',false,x)});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.sel!==undefined){set(`order.${t.dataset.sel}.songId`,t.value);render()}
+  else if(t.dataset.sslot!==undefined){set(`order.${slots()[+t.dataset.sslot][1]}.songId`,t.value);render()}
+  else if(t.dataset.c){set('hidden.'+t.dataset.c,t.checked);render()}
+  else if(t.dataset.date!==undefined){set('dateOverride',t.value);render()}});
+function pickImg(path){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const u=c.toDataURL('image/png');if(path==='images.partners'){D.images.partners=A(D.images.partners);D.images.partners.push(u);mark()}else set(path,u);render()};im.src=r.result};r.readAsDataURL(f.files[0])};f.click()}
+const dlg=$('dg');
+function openSong(id,slot){const s=id?LIB[id]:{title:'',writers:'',credit:'',lyrics:''};dlg.dataset.id=id||uid();dlg.dataset.slot=slot??'';
+  $('sT').value=s.title||'';$('sW').value=s.writers||'';$('sR').value=s.credit||'';$('sL').value=s.lyrics||'';$('sD').style.display=id?'':'none';dlg.showModal()}
+$('sC').onclick=()=>dlg.close();
+$('sS').onclick=async()=>{const id=dlg.dataset.id;LIB[id]={title:$('sT').value.trim(),writers:$('sW').value.trim(),credit:$('sR').value.trim(),lyrics:$('sL').value};
+  if(dlg.dataset.slot!=='')set(`order.${slots()[+dlg.dataset.slot][1]}.songId`,id);
+  try{if(db)await db.ref('songs/'+id).set(LIB[id]);$('st').textContent='Song saved to library'}catch(e){$('st').textContent='Song save failed: '+e.message}
+  dlg.close();render()};
+$('sD').onclick=async()=>{const id=dlg.dataset.id;if(!confirm('Delete this song from the library?'))return;delete LIB[id];
+  A(D.order).forEach((o,i)=>{if(o.songId===id)D.order[i].songId=''});try{if(db)await db.ref('songs/'+id).remove()}catch(e){}mark();dlg.close();render()};
+async function save(){const b=$('sv');if(!db)return alert('Firebase is not configured.');b.disabled=true;
+  try{await db.ref('bulletin').set(JSON.parse(JSON.stringify(D)));await db.ref('songs').update(JSON.parse(JSON.stringify(LIB)));dirty=false;$('st').textContent='Saved '+new Date().toLocaleTimeString()}
+  catch(err){$('st').textContent='Save failed: '+err.message}b.disabled=false}
+document.addEventListener('click',e=>{
+  const im=e.target.closest('[data-img]');if(im){pickImg(im.dataset.img);return}
+  const q=e.target.closest('[data-qr]');if(q){const k=q.dataset.qr,v=prompt('Link for this QR code (the QR image is generated from it):',D[k]||'');if(v!==null){set(k,v.trim());render()}return}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;D.order=A(D.order);
+  if(a==='save')return save();
+  if(a==='sample'){if(!confirm('Replace everything on the pages with the sample data from the PDF? Your saved songs are kept.'))return;D=sample();Object.keys(SAMPLE_SONGS).forEach(k=>{if(!LIB[k])LIB[k]=SAMPLE_SONGS[k]});mark();return render()}
+  if(a==='newsong')return openSong(null,null);
+  if(a==='newslot')return openSong(null,+b.dataset.n);
+  if(a==='edits')return openSong(slots()[+b.dataset.n][0].songId,null);
+  if(a==='up'&&i>0)[D.order[i-1],D.order[i]]=[D.order[i],D.order[i-1]];
+  if(a==='dn'&&i<D.order.length-1)[D.order[i+1],D.order[i]]=[D.order[i],D.order[i+1]];
+  if(a==='delo')D.order.splice(i,1);
+  if(a==='note')D.order[i].note=D.order[i].note?'':'Note';
+  if(a==='addo')D.order.push({kind:'text',label:'New item',ref:'',person:''});
+  if(a==='addos')D.order.push({kind:'song',label:'Hymn/Song of ',songId:''});
+  if(a==='addq'){D.catechism.items=A(D.catechism.items);D.catechism.items.push({num:'',q:'Question',a:'Answer'})}
+  if(a==='delq'){D.catechism.items=A(D.catechism.items);D.catechism.items.splice(i,1)}
+  if(a==='addr'){D.reminders=A(D.reminders);D.reminders.push('New reminder')}
+  if(a==='delr'){D.reminders=A(D.reminders);D.reminders.splice(i,1)}
+  if(a==='adda'){D.announcements=A(D.announcements);D.announcements.push({label:'Label',title:'Title',detail:'Time / place'})}
   if(a==='dela'){D.announcements=A(D.announcements);D.announcements.splice(i,1)}
-  if(a==='addg'){D.groups=A(D.groups);D.groups.push({city:'',when:'',contacts:''})}
+  if(a==='addg'){D.groups=A(D.groups);D.groups.push({city:'Area',when:'Day | Time',contacts:'Contacts'})}
   if(a==='delg'){D.groups=A(D.groups);D.groups.splice(i,1)}
   if(a==='delp'){D.images.partners=A(D.images.partners);D.images.partners.splice(i,1)}
-  if(a==='rmimg'){set(b.dataset.p,'')}
-  mark();view()});
+  mark();render()});
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-// boot
 (async()=>{
   try{firebase.initializeApp(firebaseConfig);db=firebase.database();
-    const s=await db.ref('bulletin').get();D=s.val();$('st').textContent=D?'Loaded':'No data yet, starting from the current bulletin'}
-  catch(e){$('st').textContent='Firebase not configured'}
-  if(!D)D=JSON.parse(JSON.stringify(DEFAULT));
-  D.order=A(D.order);D.images??={};D.images.partners=A(D.images.partners);D.hidden??={};D.songs??={};
-  view();
+    const[b,s]=await Promise.all([db.ref('bulletin').get(),db.ref('songs').get()]);D=b.val();LIB=s.val()||{};
+    if(D&&D.songs){LIB=Object.assign({},D.songs,LIB);delete D.songs}
+    $('st').textContent=D?'Loaded from Firebase':'No bulletin saved yet. Showing the PDF sample.'}
+  catch(e){$('st').textContent='Firebase error: '+e.message}
+  if(!D){D=sample();Object.keys(SAMPLE_SONGS).forEach(k=>{if(!LIB[k])LIB[k]=SAMPLE_SONGS[k]})}
+  D.order=A(D.order);D.images=Object.assign({logo:'',pastor:'',giveQr:'',map:''},D.images);D.images.partners=A(D.images.partners);D.hidden=D.hidden||{};if(!D.catechism){D.catechism={items:[],credit:CAT_CREDIT};D.hidden.catechism=true}D.catechism.items=A(D.catechism.items);
+  render();
 })();
 </script></body></html>
