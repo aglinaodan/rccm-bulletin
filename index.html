@@ -106,7 +106,15 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 // ===== PASTE YOUR FIREBASE CONFIG (same in edit.html) =====
-const firebaseConfig={apiKey:"",authDomain:"",databaseURL:"",projectId:"",appId:""};
+const firebaseConfig = {
+  apiKey: "AIzaSyA0wwmtiMyHM6jKvR-ijH0Ba1P2KZjBlVY",
+  authDomain: "rccm-bulletin.firebaseapp.com",
+  projectId: "rccm-bulletin",
+  storageBucket: "rccm-bulletin.firebasestorage.app",
+  messagingSenderId: "258941156964",
+  appId: "1:258941156964:web:94480b283edb27339be971",
+  measurementId: "G-FC8V1D0GTN"
+};
 // ==========================================================
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
