@@ -279,7 +279,7 @@ const up=(p,cls,ph,st)=>{const v=get(p);return v?`<img class="${cls} upi" src="$
 const qrimg=(key,st,cls)=>`<img class="${cls||''}" data-qr="${key}" title="Click to change the link" src="${qr(D[key])||'data:image/gif;base64,R0lGODlhAQABAAAAACw='}" style="${st}" alt="QR">`;
 const songOpts=sel=>Object.entries(LIB).sort((a,b)=>(a[1].title||'').localeCompare(b[1].title||'')).map(([id,s])=>`<option value="${id}"${id===sel?' selected':''}>${esc(s.title||'(untitled)')}</option>`).join('');
 const slots=()=>A(D.order).map((o,i)=>[o,i]).filter(([o])=>o.kind==='song');
-const FS=n=>`<span class="fs"><button data-act="fsm" data-n="${n}" title="Smaller font">−</button><input data-fv data-n="${n}" type="number" step="0.1" min="6" max="30" value="17.0" title="Lyrics font size (px). You can type a size."><button data-act="fsp" data-n="${n}" title="Bigger font">+</button><button data-act="fsa" data-n="${n}" title="Back to automatic fit">Auto</button></span>`;
+const FS=n=>`<span class="fs"><input data-fv data-n="${n}" type="number" step="0.1" min="6" max="30" value="17.0" title="Lyrics font size (px). You can type a size."><button data-act="fsa" data-n="${n}" title="Back to automatic fit">Auto</button></span>`;
 function songPage(n,cls){
   const sl=slots()[n],num=cls==='L'?(n===0?3:9):(n===1?4:6);
   if(!sl)return `<div class="pg ${cls}"><div class="msg2">Song page ${num} is empty.<br>Add a song item in the Order of Service to fill it.</div><i class="num">${num}</i></div>`;
