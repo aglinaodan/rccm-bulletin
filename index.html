@@ -78,9 +78,9 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 .gv .px{position:absolute;left:414px;top:500px;width:215px;font-size:14.5px;line-height:21px;font-weight:300}.px b{font-weight:700}
 /* notes */
 .nb h1{position:absolute;right:34px;top:60px;font-weight:300;font-size:29px;color:#555;letter-spacing:.5px}.nb h1 b{font-weight:700;color:#444}
-.nb .ls{position:absolute;left:48px;right:40px;top:104px}
+.nb .ls{position:absolute;left:48px;right:40px;top:90px}
 .nb .ls div{height:24.65px;border-bottom:1px dotted #333}
-.nb .qb{position:absolute;left:50px;top:700px;display:flex;gap:6px;right:40px}
+.nb .qb{position:absolute;left:50px;top:681.6px;display:flex;gap:6px;right:40px}
 .nb .qc{width:150px;font-size:12.5px;line-height:14px}
 .nb .qc img{width:150px;height:140px;object-fit:contain;display:block;margin-bottom:6px;padding:12px;border:0}
 .nb .qb .ls2{flex:1}.nb .ls2 div{height:24.65px;border-bottom:1px dotted #333}
@@ -126,6 +126,7 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 .nb h1{right:var(--pr)}.nb .ls{left:56px;right:56px}.nb .qb{left:56px;right:56px}
 .an .dx{left:56px;right:56px}.an h2{right:56px}.an .al{left:56px;right:56px;width:auto}.an .bt{left:56px}.an .gr{left:56px}
 .stl,.msg2{right:var(--pr)}
+.nb .qc{margin-top:24.65px}.nb .qc img{padding:0}
 </style></head><body>
 <div id="app"><div id="msg">Loading bulletin…</div></div>
 <div class="bar"><button onclick="print()">Print / Save PDF</button></div>
@@ -168,7 +169,7 @@ function songPage(n,cls){
   const o=songs()[n];const s=o&&(D.songs||{})[o.songId];
   if(!s)return `<div class="pg ${cls}"></div>`;
   const ly=String(s.lyrics||'').split('\n').map(l=>/^\s*\[.*\]\s*$/.test(l)?`<div><b>${esc(l.trim())}</b></div>`:`<div>${esc(l)}</div>`).join('');
-  return `<div class="pg ${cls} ln"><div class="sh"><div class="lb">${esc((o.label||'').replace(/Hymn\/Song/i,'Hymn'))}</div><div class="tt">${esc(s.title)}</div></div><div class="ly" data-fit="17">${ly}</div><div class="ft sf" data-fit="12" data-kind="box"><div>${s.credit?esc(s.credit).replace(/\n/g,'<br>'):(s.writers?'Songwriters: '+esc(s.writers):'')}</div></div><i class="num">${cls==='L'?(n===0?3:9):(n===1?4:6)}</i></div>`;
+  return `<div class="pg ${cls} ln"><div class="sh"><div class="lb">${esc((o.label||'').replace(/Hymn\/Song/i,'Hymn'))}</div><div class="tt">${esc(s.title)}</div></div><div class="ly" data-fit="${s.size||17}"${s.size?' data-manual="1"':''}>${ly}</div><div class="ft sf" data-fit="12" data-kind="box"><div>${s.credit?esc(s.credit).replace(/\n/g,'<br>'):(s.writers?'Songwriters: '+esc(s.writers):'')}</div></div><i class="num">${cls==='L'?(n===0?3:9):(n===1?4:6)}</i></div>`;
 }
 function pages(){
   const d=svcDate(),ds=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),wd=d.toLocaleDateString('en-US',{weekday:'long'});
@@ -206,8 +207,8 @@ function pages(){
   P.p7=`<div class="pg L gv">`+(hid('giving')?'':`<h2>${esc(g.title)}</h2>${img(im.giveQr,'q')}<div class="t1">${md(g.text)}</div><div class="t2">${md(g.thanks)}</div>`)+
    (hid('giving')||hid('plant')?'':'<div class="dot" style="left:56px;top:362px;width:542px"></div>')+
    (hid('plant')?'':`<div class="pt">${md(pl.title)}</div>${img(im.map,'mp')}<div class="px" data-fit="14.5" data-kind="box">${md(pl.text)}</div>`)+`<i class="num">7</i></div>`;
-  P.p8=`<div class="pg R nb">`+(hid('notes')?'':`<h1>REFLECTION <b>NOTES</b></h1><div class="ls">${'<div></div>'.repeat(23)}</div>
-   <div class="qb"><div class="qc"><img src="${(D.images||{}).prayerQr||qr(D.prayerQr)}" alt="">${esc(D.prayerCaption||'How can we pray for you? Send a prayer request here.')}</div><div class="ls2">${'<div></div>'.repeat(6)}</div></div>`)+`<i class="num">8</i></div>`;
+  P.p8=`<div class="pg R nb">`+(hid('notes')?'':`<h1>REFLECTION <b>NOTES</b></h1><div class="ls">${'<div></div>'.repeat(24)}</div>
+   <div class="qb"><div class="qc"><img src="${(D.images||{}).prayerQr||qr(D.prayerQr)}" alt="">${esc(D.prayerCaption||'How can we pray for you? Send a prayer request here.')}</div><div class="ls2">${'<div></div>'.repeat(8)}</div></div>`)+`<i class="num">8</i></div>`;
   const an=A(D.announcements),gr=A(D.groups);
   P.p10=`<div class="pg R an">`+(hid('doxology')?'':`<div class="dx"><div><div class="a">Doxology</div><div class="b">${esc((D.doxology||{}).title)}</div></div><div class="c">${md((D.doxology||{}).text)}</div></div>`)+
    '<div class="hl" style="top:200px"></div>'+(hid('announcements')?'':`<h2>Announcements</h2><div class="al">${an.map(a=>`<div class="l">${esc(a.label)}</div><div class="h">${esc(a.title)}</div><div class="d">${esc(a.detail)}</div>`).join('')}</div>`)+
@@ -226,6 +227,7 @@ function render(){
 }
 function fitAll(){document.querySelectorAll('[data-fit]').forEach(el=>{
   let s=+el.dataset.fit||17;el.style.paddingTop='';el.style.fontSize=s+'px';
+  if(el.dataset.manual)return;
   const box=el.dataset.kind==='box';
   const over=()=>{
     if(box)return el.scrollHeight>el.clientHeight+1;

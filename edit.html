@@ -79,9 +79,9 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 .gv .px{position:absolute;left:414px;top:500px;width:215px;font-size:14.5px;line-height:21px;font-weight:300}.px b{font-weight:700}
 /* notes */
 .nb h1{position:absolute;right:34px;top:60px;font-weight:300;font-size:29px;color:#555;letter-spacing:.5px}.nb h1 b{font-weight:700;color:#444}
-.nb .ls{position:absolute;left:48px;right:40px;top:104px}
+.nb .ls{position:absolute;left:48px;right:40px;top:90px}
 .nb .ls div{height:24.65px;border-bottom:1px dotted #333}
-.nb .qb{position:absolute;left:50px;top:700px;display:flex;gap:6px;right:40px}
+.nb .qb{position:absolute;left:50px;top:681.6px;display:flex;gap:6px;right:40px}
 .nb .qc{width:150px;font-size:12.5px;line-height:14px}
 .nb .qc img{width:150px;height:140px;object-fit:contain;display:block;margin-bottom:6px;padding:12px;border:0}
 .nb .qb .ls2{flex:1}.nb .ls2 div{height:24.65px;border-bottom:1px dotted #333}
@@ -175,6 +175,10 @@ dialog button.p{background:var(--m);color:#fff}
 .nb h1{right:var(--pr)}.nb .ls{left:56px;right:56px}.nb .qb{left:56px;right:56px}
 .an .dx{left:56px;right:56px}.an h2{right:56px}.an .al{left:56px;right:56px;width:auto}.an .bt{left:56px}.an .gr{left:56px}
 .stl,.msg2{right:var(--pr)}
+.tb{flex-direction:column;align-items:flex-start;gap:5px}.tb .tl{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 18px}
+.fs{display:flex;align-items:center;gap:4px;margin-left:6px}.fs b{min-width:40px;text-align:center;font:600 13px Inter,sans-serif;color:var(--m)}
+.fs button{padding:4px 0;width:26px;font-size:15px;line-height:1}.fs button[data-act=fsa]{width:auto;padding:5px 8px;font-size:12px}
+.nb .qc{margin-top:24.65px}.nb .qc img{padding:0}
 </style></head><body>
 <div class="hd"><h1>Bulletin Editor<small>Click any text on the pages to edit it</small></h1><span id="st">Loading…</span>
 <button data-act="newsong">+ New song</button><button data-act="sample">Load PDF sample</button><a href="index.html" target="_blank">Open bulletin</a><button class="p" data-act="save" id="sv">Save to Firebase</button></div>
@@ -270,15 +274,16 @@ const up=(p,cls,ph,st)=>{const v=get(p);return v?`<img class="${cls} upi" src="$
 const qrimg=(key,st,cls)=>`<img class="${cls||''}" data-qr="${key}" title="Click to change the link" src="${qr(D[key])||'data:image/gif;base64,R0lGODlhAQABAAAAACw='}" style="${st}" alt="QR">`;
 const songOpts=sel=>Object.entries(LIB).sort((a,b)=>(a[1].title||'').localeCompare(b[1].title||'')).map(([id,s])=>`<option value="${id}"${id===sel?' selected':''}>${esc(s.title||'(untitled)')}</option>`).join('');
 const slots=()=>A(D.order).map((o,i)=>[o,i]).filter(([o])=>o.kind==='song');
+const FS=n=>`<span class="fs"><button data-act="fsm" data-n="${n}" title="Smaller font">−</button><b data-fv title="Lyrics font size (px)">17.0</b><button data-act="fsp" data-n="${n}" title="Bigger font">+</button><button data-act="fsa" data-n="${n}" title="Back to automatic fit">Auto</button></span>`;
 function songPage(n,cls){
   const sl=slots()[n],num=cls==='L'?(n===0?3:9):(n===1?4:6);
   if(!sl)return `<div class="pg ${cls}"><div class="msg2">Song page ${num} is empty.<br>Add a song item in the Order of Service to fill it.</div><i class="num">${num}</i></div>`;
   const o=sl[0],s=LIB[o.songId];
-  const tools=`<div class="stl"><select data-sslot="${n}"><option value="">Choose a saved song…</option>${songOpts(o.songId)}</select>${s?`<button data-act="edits" data-n="${n}">Edit lyrics</button>`:''}<button data-act="newslot" data-n="${n}">+ New</button></div>`;
+  const tools=`<div class="stl"><select data-sslot="${n}"><option value="">Choose a saved song…</option>${songOpts(o.songId)}</select>${s?`<button data-act="edits" data-n="${n}">Edit lyrics</button>`:''}<button data-act="newslot" data-n="${n}">+ New</button>${s?FS(n):''}</div>`;
   const head=`<div class="sh"><div class="lb">${esc((o.label||'').replace(/Hymn\/Song/i,'Hymn'))}</div><div class="tt">${s?esc(s.title):''}</div></div>`;
   if(!s)return `<div class="pg ${cls} ln">${tools}${head}<div class="msg2">Pick a saved song from the dropdown above.</div><i class="num">${num}</i></div>`;
   const ly=String(s.lyrics||'').split('\n').map(l=>/^\s*\[.*\]\s*$/.test(l)?`<div><b>${esc(l.trim())}</b></div>`:`<div>${esc(l)}</div>`).join('');
-  return `<div class="pg ${cls} ln">${tools}${head}<div class="ly" data-fit="17">${ly}</div><div class="ft sf" data-fit="12" data-kind="box"><div>${s.credit?esc(s.credit).replace(/\n/g,'<br>'):(s.writers?'Songwriters: '+esc(s.writers):'')}</div></div><i class="num">${num}</i></div>`;
+  return `<div class="pg ${cls} ln">${tools}${head}<div class="ly" data-fit="${s.size||17}"${s.size?' data-manual="1"':''}>${ly}</div><div class="ft sf" data-fit="12" data-kind="box"><div>${s.credit?esc(s.credit).replace(/\n/g,'<br>'):(s.writers?'Songwriters: '+esc(s.writers):'')}</div></div><i class="num">${num}</i></div>`;
 }
 const ctl=(...b)=>`<div class="ctl">${b.join('')}</div>`;
 const bt=(a,l,i)=>`<button data-act="${a}" data-i="${i}">${l}</button>`;
@@ -298,11 +303,11 @@ function pages(){
   P.cover=`<div class="pg R cv">${up('images.logo','logo','Click to upload the church logo')}<div class="tag">${ed('tagline',D.tagline,{s:1,ph:'Tagline'})}</div>
    <div class="sv"><div class="a">${ed('serviceName',D.serviceName,{s:1,ph:'Service name'})}</div><div class="b">${wd},</div><div class="c">${ds} | ${ed('time',D.time,{s:1,ph:'Time'})}</div>
    <div class="d">${I.pin}<div>${ed('venue',D.venue,{md:1,t:'div',ph:'Venue'})}</div></div></div></div>`;
-  P.p1=`<div class="pg L wl"><h1 class="k-welcome" data-fit="24">WELCOME TO<br>REDEEMER CHRISTIAN CHURCH MANILA!</h1><div class="rule k-welcome"></div>
+  P.p1=`<div class="pg L wl"><div class="stl"><button data-act="addr">+ Reminder</button></div><h1 class="k-welcome" data-fit="24">WELCOME TO<br>REDEEMER CHRISTIAN CHURCH MANILA!</h1><div class="rule k-welcome"></div>
    <div class="bd k-welcome" data-fit="14.2" data-kind="box">${ed('welcome',D.welcome,{t:'div',pw:1,ph:'Welcome letter'})}</div><div class="gl k-welcome">We’re glad you’re here!</div>
    <div class="pa k-welcome">${up('images.pastor','','Photo','')}<div><div class="n">${ed('pastorName',D.pastorName,{s:1,ph:'Pastor name'})}</div><div class="r">${ed('pastorRole',D.pastorRole,{md:1,t:'div',ph:'Title'})}</div></div></div>
    <div class="dot k-welcome" style="left:56px;top:700px;width:542px;border-top-style:dotted"></div>
-   <div class="rm k-welcome" data-fit="20" data-kind="box"><h3>A few reminders before our service begins:</h3><ul>${A(D.reminders).map((r,i)=>`<li class="rli">${ed('reminders.'+i,r,{md:1,t:'div',ph:'Reminder'})}${ctl(bt('delr','✕',i))}</li>`).join('')}</ul><button class="addb" data-act="addr">+ Reminder</button></div><i class="num">1</i></div>`;
+   <div class="rm k-welcome" data-fit="20" data-kind="box"><h3>A few reminders before our service begins:</h3><ul>${A(D.reminders).map((r,i)=>`<li class="rli">${ed('reminders.'+i,r,{md:1,t:'div',ph:'Reminder'})}${ctl(bt('delr','✕',i))}</li>`).join('')}</ul></div><i class="num">1</i></div>`;
   const ord=A(D.order);
   P.p2=`<div class="pg R od ln"><h1 class="k-order">Order of <b>Service</b></h1><div class="rows k-order">`+ord.map((o,i)=>{
     const song=o.kind==='song';
@@ -322,12 +327,12 @@ function pages(){
   P.p7=`<div class="pg L gv"><h2 class="k-giving">${ed('giving.title',g.title,{s:1,ph:'Heading'})}</h2>${up('images.giveQr','q k-giving','Click to upload<br>the giving QR')}<div class="t1 k-giving">${ed('giving.text',g.text,{md:1,t:'div',ph:'Instructions'})}</div><div class="t2 k-giving">${ed('giving.thanks',g.thanks,{md:1,t:'div',ph:'Thank you'})}</div>
    <div class="dot" style="left:56px;top:362px;width:542px"></div>
    <div class="pt k-plant">${ed('plant.title',pl.title,{md:1,t:'div',ph:'Heading'})}</div>${up('images.map','mp k-plant','Click to upload the map image')}<div class="px k-plant" data-fit="14.5" data-kind="box">${ed('plant.text',pl.text,{md:1,t:'div',ph:'Text'})}</div><i class="num">7</i></div>`;
-  P.p8=`<div class="pg R nb"><h1 class="k-notes">REFLECTION <b>NOTES</b></h1><div class="ls k-notes">${'<div></div>'.repeat(23)}</div>
-   <div class="qb k-notes"><div class="qc">${(im.prayerQr||D.prayerQr)?`<img class="upi" data-img="images.prayerQr" title="Click to upload your own QR image" src="${im.prayerQr||qr(D.prayerQr)}" style="width:150px;height:140px;object-fit:contain;display:block;margin-bottom:6px" alt="">`:`<div class="up" data-img="images.prayerQr" style="width:150px;height:140px;margin-bottom:6px">Click to upload<br>the prayer QR</div>`}${ed('prayerCaption',D.prayerCaption,{s:1,t:'div',ph:'Caption'})}</div><div class="ls2">${'<div></div>'.repeat(6)}</div></div><i class="num">8</i></div>`;
-  P.p10=`<div class="pg R an"><div class="dx k-doxology"><div><div class="a">Doxology</div><div class="b">${ed('doxology.title',(D.doxology||{}).title,{s:1,ph:'Title'})}</div></div><div class="c">${ed('doxology.text',(D.doxology||{}).text,{md:1,t:'div',ph:'Doxology text'})}</div></div>
-   <div class="hl" style="top:200px"></div><h2 class="k-announcements">Announcements</h2><div class="al k-announcements">${A(D.announcements).map((a,i)=>`<div class="an-i"><div class="l">${ed(`announcements.${i}.label`,a.label,{s:1,ph:'Label'})}</div><div class="h">${ed(`announcements.${i}.title`,a.title,{s:1,t:'div',ph:'Title'})}</div><div class="d">${ed(`announcements.${i}.detail`,a.detail,{s:1,t:'div',ph:'Time / place'})}</div>${ctl(bt('dela','✕',i))}</div>`).join('')}<button class="addb" data-act="adda">+ Announcement</button></div>
+  P.p8=`<div class="pg R nb"><h1 class="k-notes">REFLECTION <b>NOTES</b></h1><div class="ls k-notes">${'<div></div>'.repeat(24)}</div>
+   <div class="qb k-notes"><div class="qc">${(im.prayerQr||D.prayerQr)?`<img class="upi" data-img="images.prayerQr" title="Click to upload your own QR image" src="${im.prayerQr||qr(D.prayerQr)}" style="width:150px;height:140px;object-fit:contain;display:block;margin-bottom:6px" alt="">`:`<div class="up" data-img="images.prayerQr" style="width:150px;height:140px;margin-bottom:6px">Click to upload<br>the prayer QR</div>`}${ed('prayerCaption',D.prayerCaption,{s:1,t:'div',ph:'Caption'})}</div><div class="ls2">${'<div></div>'.repeat(8)}</div></div><i class="num">8</i></div>`;
+  P.p10=`<div class="pg R an"><div class="stl"><button data-act="adda">+ Announcement</button><button data-act="addg">+ Group</button></div><div class="dx k-doxology"><div><div class="a">Doxology</div><div class="b">${ed('doxology.title',(D.doxology||{}).title,{s:1,ph:'Title'})}</div></div><div class="c">${ed('doxology.text',(D.doxology||{}).text,{md:1,t:'div',ph:'Doxology text'})}</div></div>
+   <div class="hl" style="top:200px"></div><h2 class="k-announcements">Announcements</h2><div class="al k-announcements">${A(D.announcements).map((a,i)=>`<div class="an-i"><div class="l">${ed(`announcements.${i}.label`,a.label,{s:1,ph:'Label'})}</div><div class="h">${ed(`announcements.${i}.title`,a.title,{s:1,t:'div',ph:'Title'})}</div><div class="d">${ed(`announcements.${i}.detail`,a.detail,{s:1,t:'div',ph:'Time / place'})}</div>${ctl(bt('dela','✕',i))}</div>`).join('')}</div>
    <div class="hl" style="top:527px"></div><div class="bt k-groups">Bible Reading in the City<small>(Schedules and contact people)</small></div>
-   <div class="gr k-groups">${A(D.groups).map((x,i)=>`<div class="gi"><div class="c">${ed(`groups.${i}.city`,x.city,{s:1,t:'div',ph:'Area'})}</div><div class="t">${ed(`groups.${i}.when`,x.when,{s:1,t:'div',ph:'Day | Time'})}</div><div class="k">${ed(`groups.${i}.contacts`,x.contacts,{s:1,t:'div',ph:'Contacts'})}</div>${ctl(bt('delg','✕',i))}</div>`).join('')}<div><button class="addb" data-act="addg">+ Group</button></div></div>
+   <div class="gr k-groups">${A(D.groups).map((x,i)=>`<div class="gi"><div class="c">${ed(`groups.${i}.city`,x.city,{s:1,t:'div',ph:'Area'})}</div><div class="t">${ed(`groups.${i}.when`,x.when,{s:1,t:'div',ph:'Day | Time'})}</div><div class="k">${ed(`groups.${i}.contacts`,x.contacts,{s:1,t:'div',ph:'Contacts'})}</div>${ctl(bt('delg','✕',i))}</div>`).join('')}</div>
    <div class="gq k-groups">${(im.groupsQr||D.groupsQr)?`<img class="upi" data-img="images.groupsQr" title="Click to upload your own QR image" src="${im.groupsQr||qr(D.groupsQr)}" style="width:122px;display:block;margin:0 0 6px -8px" alt="">`:`<div class="up" data-img="images.groupsQr" style="width:110px;height:110px;margin-bottom:6px">Click to upload<br>the QR</div>`}If you’re interested to join, <b>scan the QR code</b> to contact us.</div><i class="num">10</i></div>`;
   return P;
 }
@@ -336,11 +341,12 @@ const NAMES={contact:'back cover info',partners:'partners',welcome:'welcome lett
 function render(){
   const P=pages();
   KEYS.forEach(k=>document.body.classList.toggle('hid-'+k,!!hid(k)));
-  $('app').innerHTML=`<div class="tip">Click any text to edit it. Select text and press Ctrl+B for bold where it is used in the bulletin. Hover over rows to reorder or delete. Click images and QR codes to change them.</div>`+SP.map(([a,b,t,ks],n)=>`<div class="tb"><b>${t}</b>${ks.map(k=>`<label><input type="checkbox" data-c="${k}" ${hid(k)?'checked':''}> Hide ${NAMES[k]}</label>`).join('')}${n===0?`<label>Date <input type="date" data-date value="${D.dateOverride||''}"> <span>${D.dateOverride?'(override)':'(auto: coming Sunday)'}</span></label>`:''}</div><div class="w"><div class="s">${P[a]}${P[b]}</div></div>`).join('');
+  $('app').innerHTML=`<div class="tip">Click any text to edit it. Select text and press Ctrl+B for bold where it is used in the bulletin. Hover over rows to reorder or delete. Click images and QR codes to change them.</div>`+SP.map(([a,b,t,ks],n)=>`<div class="tb"><b>${t}</b><div class="tl">${ks.map(k=>`<label><input type="checkbox" data-c="${k}" ${hid(k)?'checked':''}> Hide ${NAMES[k]}</label>`).join('')}${n===0?`<label>Date <input type="date" data-date value="${D.dateOverride||''}"> <span>${D.dateOverride?'(override)':'(auto: coming Sunday)'}</span></label>`:''}</div></div><div class="w"><div class="s">${P[a]}${P[b]}</div></div>`).join('');
   fit();fitAll();
 }
 function fitAll(){document.querySelectorAll('[data-fit]').forEach(el=>{
   let s=+el.dataset.fit||17;el.style.paddingTop='';el.style.fontSize=s+'px';
+  if(el.dataset.manual)return;
   const box=el.dataset.kind==='box';
   const over=()=>{
     if(box)return el.scrollHeight>el.clientHeight+1;
@@ -350,7 +356,12 @@ function fitAll(){document.querySelectorAll('[data-fit]').forEach(el=>{
     return a.right>b.right+1||a.left>=b.right-1};
   while(over()&&s>6){s-=.25;el.style.fontSize=s+'px'}
   if(el.classList.contains('sf')&&el.firstElementChild)el.style.paddingTop=Math.max(0,el.clientHeight-el.firstElementChild.offsetHeight)+'px'})}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitAll());
+function updFv(){document.querySelectorAll('[data-fv]').forEach(v=>{const ly=v.closest('.pg').querySelector('.ly');if(!ly)return;
+  v.textContent=(parseFloat(ly.style.fontSize)||17).toFixed(1);const l=ly.lastElementChild;let bad=false;
+  if(l){const a=l.getBoundingClientRect(),b=ly.getBoundingClientRect();bad=ly.scrollWidth>ly.clientWidth+1||a.right>b.right+1||a.left>=b.right-1}
+  v.style.color=bad?'#c00':'';v.title=bad?'Too big: lyrics no longer fit in 2 columns':'Lyrics font size (px)'})}
+const _fa=fitAll;fitAll=function(){_fa();updFv()};
 function fit(){
   const k=Math.min(1,(innerWidth-16)/1308);
   document.querySelectorAll('.w').forEach(w=>{w.style.width=1308*k+'px';w.style.height=924*k+'px';w.firstChild.style.transform=`scale(${k})`});
@@ -395,6 +406,10 @@ document.addEventListener('click',e=>{
   const im=e.target.closest('[data-img]');if(im){pickImg(im.dataset.img);return}
   const q=e.target.closest('[data-qr]');if(q){const k=q.dataset.qr,v=prompt('Link for this QR code (the QR image is generated from it):',D[k]||'');if(v!==null){set(k,v.trim());render()}return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;D.order=A(D.order);
+  if(a==='fsm'||a==='fsp'||a==='fsa'){const o=slots()[+b.dataset.n][0],sg=LIB[o.songId];if(!sg)return;const ly=b.closest('.pg').querySelector('.ly');
+    if(a==='fsa'){delete sg.size;delete ly.dataset.manual;ly.dataset.fit=17;fitAll()}
+    else{const cur=parseFloat(ly.style.fontSize)||17,nv=Math.min(30,Math.max(6,Math.round((cur+(a==='fsp'?.5:-.5))*10)/10));sg.size=nv;ly.dataset.manual='1';ly.dataset.fit=nv;ly.style.fontSize=nv+'px'}
+    updFv();mark();return}
   if(a==='save')return save();
   if(a==='sample'){if(!confirm('Replace everything on the pages with the sample data from the PDF? Your saved songs are kept.'))return;D=sample();Object.keys(SAMPLE_SONGS).forEach(k=>{if(!LIB[k])LIB[k]=SAMPLE_SONGS[k]});mark();return render()}
   if(a==='newsong')return openSong(null,null);
