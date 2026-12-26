@@ -26,7 +26,7 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 .mt{color:var(--m);font-weight:300}
 /* back cover */
 .bk .abs{position:absolute}
-.bk h2{font-weight:300;font-size:29px;letter-spacing:-.6px;color:var(--m)}
+.bk h2{font-weight:300;font-size:29px;letter-spacing:-.6px;color:var(--m);white-space:nowrap}
 .bk p{font-size:15.5px;line-height:23px;color:#555;text-align:justify;font-weight:300;margin-bottom:23px}
 .ic{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;height:34px;margin-bottom:6px}
 .ic i{width:34px;height:34px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center}
@@ -43,7 +43,7 @@ body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(-
 .sv .d{display:flex;gap:10px;margin-top:20px;font-weight:300;font-size:18.5px;line-height:23px;color:#333}
 .sv .d svg{width:26px;flex:none}
 /* welcome */
-.wl h1{position:absolute;left:35px;top:80px;font-weight:400;font-size:24px;letter-spacing:5.5px;color:var(--m);line-height:1.5}
+.wl h1{position:absolute;left:35px;top:80px;font-weight:400;font-size:24px;letter-spacing:.23em;color:var(--m);line-height:1.5;width:590px;white-space:nowrap}
 .wl .rule{position:absolute;left:35px;top:148px;width:85px;border-top:2px solid var(--m)}
 .wl .bd{position:absolute;left:35px;top:170px;width:586px;font-size:14.2px;line-height:22px;text-align:justify;font-weight:300}
 .wl .gl{position:absolute;left:35px;top:565px;color:var(--m);font-size:20px;font-weight:300}
@@ -265,7 +265,7 @@ function pages(){
   const d=svcDate(),ds=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),wd=d.toLocaleDateString('en-US',{weekday:'long'});
   const P={},im=D.images;
   P.back=`<div class="pg L bk">
-   <div class="abs k-contact" style="left:43px;top:92px;width:556px"><h2>Redeemer Christian Church Manila (RCCM)</h2></div>
+   <div class="abs k-contact" style="left:43px;top:92px;width:556px"><h2 data-fit="29">Redeemer Christian Church Manila (RCCM)</h2></div>
    <div class="abs k-contact" style="left:43px;top:138px;width:556px"><p>${ed('about',D.about,{t:'div',pw:1,ph:'About the church'})}</p></div>
    <div class="dot k-contact" style="left:43px;top:495px;width:555px"></div>
    <div class="abs k-contact" style="left:43px;top:515px"><h2>Get Connected!</h2></div>
@@ -277,7 +277,7 @@ function pages(){
   P.cover=`<div class="pg R cv">${up('images.logo','logo','Click to upload the church logo')}<div class="tag">${ed('tagline',D.tagline,{s:1,ph:'Tagline'})}</div>
    <div class="sv"><div class="a">${ed('serviceName',D.serviceName,{s:1,ph:'Service name'})}</div><div class="b">${wd},</div><div class="c">${ds} | ${ed('time',D.time,{s:1,ph:'Time'})}</div>
    <div class="d">${I.pin}<div>${ed('venue',D.venue,{md:1,t:'div',ph:'Venue'})}</div></div></div></div>`;
-  P.p1=`<div class="pg L wl"><h1 class="k-welcome">WELCOME TO<br>REDEEMER CHRISTIAN CHURCH MANILA!</h1><div class="rule k-welcome"></div>
+  P.p1=`<div class="pg L wl"><h1 class="k-welcome" data-fit="24">WELCOME TO<br>REDEEMER CHRISTIAN CHURCH MANILA!</h1><div class="rule k-welcome"></div>
    <div class="bd k-welcome">${ed('welcome',D.welcome,{t:'div',pw:1,ph:'Welcome letter'})}</div><div class="gl k-welcome">We’re glad you’re here!</div>
    <div class="pa k-welcome">${up('images.pastor','','Photo','')}<div><div class="n">${ed('pastorName',D.pastorName,{s:1,ph:'Pastor name'})}</div><div class="r">${ed('pastorRole',D.pastorRole,{md:1,t:'div',ph:'Title'})}</div></div></div>
    <div class="dot k-welcome" style="left:35px;top:700px;width:586px;border-top-style:dotted"></div>
@@ -302,7 +302,7 @@ function pages(){
    <div class="dot" style="left:50px;top:362px;width:555px"></div>
    <div class="pt k-plant">${ed('plant.title',pl.title,{md:1,t:'div',ph:'Heading'})}</div>${up('images.map','mp k-plant','Click to upload the map image')}<div class="px k-plant">${ed('plant.text',pl.text,{md:1,t:'div',ph:'Text'})}</div><i class="num">7</i></div>`;
   P.p8=`<div class="pg R nb"><h1 class="k-notes">REFLECTION <b>NOTES</b></h1><div class="ls k-notes">${'<div></div>'.repeat(23)}</div>
-   <div class="qb k-notes"><div class="qc">${qrimg('prayerQr','width:150px;height:140px;object-fit:contain;display:block;margin-bottom:6px')}${ed('prayerCaption',D.prayerCaption,{s:1,t:'div',ph:'Caption'})}</div><div class="ls2">${'<div></div>'.repeat(6)}</div></div><i class="num">8</i></div>`;
+   <div class="qb k-notes"><div class="qc">${(im.prayerQr||D.prayerQr)?`<img class="upi" data-img="images.prayerQr" title="Click to upload your own QR image" src="${im.prayerQr||qr(D.prayerQr)}" style="width:150px;height:140px;object-fit:contain;display:block;margin-bottom:6px" alt="">`:`<div class="up" data-img="images.prayerQr" style="width:150px;height:140px;margin-bottom:6px">Click to upload<br>the prayer QR</div>`}${ed('prayerCaption',D.prayerCaption,{s:1,t:'div',ph:'Caption'})}</div><div class="ls2">${'<div></div>'.repeat(6)}</div></div><i class="num">8</i></div>`;
   P.p10=`<div class="pg R an"><div class="dx k-doxology"><div><div class="a">Doxology</div><div class="b">${ed('doxology.title',(D.doxology||{}).title,{s:1,ph:'Title'})}</div></div><div class="c">${ed('doxology.text',(D.doxology||{}).text,{md:1,t:'div',ph:'Doxology text'})}</div></div>
    <div class="hl" style="top:200px"></div><h2 class="k-announcements">Announcements</h2><div class="al k-announcements">${A(D.announcements).map((a,i)=>`<div class="an-i"><div class="l">${ed(`announcements.${i}.label`,a.label,{s:1,ph:'Label'})}</div><div class="h">${ed(`announcements.${i}.title`,a.title,{s:1,t:'div',ph:'Title'})}</div><div class="d">${ed(`announcements.${i}.detail`,a.detail,{s:1,t:'div',ph:'Time / place'})}</div>${ctl(bt('dela','✕',i))}</div>`).join('')}<button class="addb" data-act="adda">+ Announcement</button></div>
    <div class="hl" style="top:527px"></div><div class="bt k-groups">Bible Reading in the City<small>(Schedules and contact people)</small></div>
