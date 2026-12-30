@@ -2,142 +2,81 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Worship Service</title>
+<meta name="description" content="Join Redeemer Christian Church Manila for worship, gospel preaching, and community. Experience faith, prayer, and fellowship centered on Jesus Christ.">
+<meta property="og:title" content="Worship Service">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Join Redeemer Christian Church Manila for worship, gospel preaching, and community. Experience faith, prayer, and fellowship centered on Jesus Christ.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--m:#701117;--t:#222}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#e8e4e4;font-family:Inter,Helvetica,Arial,sans-serif;color:var(--t)}
-.w{margin:10px auto;overflow:hidden}
-.s{width:1308px;height:924px;display:flex;background:#fff;transform-origin:0 0;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-.pg{width:654px;height:924px;position:relative;overflow:hidden}
-.num{position:absolute;bottom:22px;font-size:12px;font-style:normal}
-.L .num{left:12px}.R .num{right:24px}
-.ln::before{content:"";position:absolute;top:68px;bottom:0;width:3px;background:var(--m)}
-.L.ln::before{left:44px}.R.ln::before{left:46px}
-.sh{position:absolute;top:70px;left:var(--pl);right:30px}
-.L{--pl:56px}.R{--pl:69px}
-.sh .lb{font-weight:700;color:var(--m);font-size:17px}
-.sh .tt{font-weight:300;font-size:30px;letter-spacing:-.3px;margin-top:2px}
-.ly{position:absolute;top:150px;left:var(--pl);width:585px;height:690px;columns:2;column-gap:14px;column-fill:auto;font-size:17px;line-height:1.376}
-.ly div{min-height:1.376em}.ly b{font-weight:700}
-.ft{position:absolute;bottom:26px;left:var(--pl);right:30px;font-size:12px;line-height:1.35;color:#777}
-.dot{border-top:2px dotted #e6c3c7;position:absolute}
-.mt{color:var(--m);font-weight:300}
-/* back cover */
-.bk .abs{position:absolute}
-.bk h2{font-weight:300;font-size:29px;letter-spacing:-.6px;color:var(--m);white-space:nowrap}
-.bk p{font-size:15.5px;line-height:23px;color:#555;text-align:justify;font-weight:300;margin-bottom:23px}
-.ic{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;height:34px;margin-bottom:6px}
-.ic i{width:34px;height:34px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center}
-.ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2}
-.cap{font-size:11.5px;color:#555;text-align:center;line-height:1.35}
-.pl{display:flex;gap:14px;align-items:center}.pl img{height:42px;max-width:130px;object-fit:contain}
-/* cover */
-.cv .tag{position:absolute;left:51px;top:245px;width:480px;font-weight:300;font-size:63px;line-height:1.02;letter-spacing:-2.6px}
-.cv .logo{position:absolute;left:66px;top:100px;width:195px}
-.cv .sv{position:absolute;left:56px;top:655px;border-left:7px solid var(--m);padding-left:17px;height:185px;width:420px}
-.sv .a{color:var(--m);font-weight:700;font-size:27px;line-height:30px}
-.sv .b{font-weight:300;font-size:30px;line-height:36px;color:#444}
-.sv .c{font-weight:700;font-size:21px;margin-top:2px;padding-bottom:14px;border-bottom:2px dotted var(--m);min-width:310px;display:inline-block;white-space:nowrap}
-.sv .d{display:flex;gap:10px;margin-top:20px;font-weight:300;font-size:18.5px;line-height:23px;color:#333}
-.sv .d svg{width:26px;flex:none}
-/* welcome */
-.wl h1{position:absolute;left:35px;top:80px;font-weight:400;font-size:24px;letter-spacing:.23em;color:var(--m);line-height:1.5;width:590px;white-space:nowrap}
-.wl .rule{position:absolute;left:35px;top:148px;width:85px;border-top:2px solid var(--m)}
-.wl .bd{position:absolute;left:35px;top:170px;width:586px;font-size:14.2px;line-height:22px;text-align:justify;font-weight:300}
-.wl .gl{position:absolute;left:35px;top:565px;color:var(--m);font-size:20px;font-weight:300}
-.wl .pa{position:absolute;left:35px;top:600px;display:flex;gap:22px;align-items:center}
-.wl .pa img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid #2c6b5f}
-.wl .pa .n{letter-spacing:5.5px;font-weight:300;font-size:21px}.wl .pa .r{font-size:12.5px;line-height:15px}
-.wl .rm{position:absolute;left:35px;top:722px;width:590px}
-.wl .rm h3{font-weight:300;font-size:20px;letter-spacing:2px;margin-bottom:12px}
-.wl li{font-size:13px;letter-spacing:1.3px;line-height:21px;font-weight:300;margin-left:18px}
-
-.ct{position:absolute;left:var(--pl);right:30px;font-size:17px;line-height:1.38;overflow:visible}
-.ct .cl{font-weight:700;color:var(--m);font-size:1em;margin-bottom:.5em}
-.ct .qa{position:relative;margin-bottom:.8em}.ct .qn{font-weight:700;color:var(--m)}
-.ct .qq{font-weight:300;font-size:1.35em;line-height:1.2;letter-spacing:-.3px;margin:.1em 0 .3em}
-.ct .qb{font-weight:300;white-space:pre-line}.ct .cf{font-size:.7em;color:#777;line-height:1.35;margin-top:.6em}
-/* order */
-.od h1{position:absolute;right:34px;top:58px;font-weight:300;font-size:33px;color:#666;letter-spacing:.5px}.od h1 b{font-weight:700}
-.od .rows{position:absolute;left:0;right:0;top:122px}
-.od .r{position:relative;padding-left:70px;padding-right:22px;height:39px;display:flex;align-items:center;justify-content:space-between;font-size:16.5px}
-.od .rn{position:absolute;left:0;width:48px;text-align:right;font-weight:300;font-size:19px;color:#555}
-.od em{color:var(--m);font-weight:400}.od .r b{font-weight:700}.od .p{font-weight:300;white-space:nowrap}
-.od .nt{padding-left:70px;font-size:11.5px;color:#777;line-height:15px;margin:-4px 0 10px}
-.od.ln::before{left:58px;top:122px}
-/* creed */
-.cr .ly{height:690px}
-/* giving */
-.gv h2{position:absolute;left:50px;top:70px;font-weight:300;font-size:38px;letter-spacing:-1px}
-.gv .q{position:absolute;left:52px;top:130px;width:160px;height:213px;object-fit:contain}
-.gv .t1{position:absolute;left:235px;top:138px;font-size:18px;font-weight:300;line-height:24px;width:230px}
-.gv .t2{position:absolute;left:237px;top:283px;font-size:18px;font-weight:300;line-height:24px;color:#555;width:220px}
-.gv .pt{position:absolute;left:50px;top:388px;font-size:40px;font-weight:300;line-height:1.1;letter-spacing:-1.2px}.pt b{font-weight:700;color:var(--m)}
-.gv .mp{position:absolute;left:50px;top:499px;width:350px;height:335px;object-fit:cover}
-.gv .px{position:absolute;left:414px;top:500px;width:215px;font-size:14.5px;line-height:21px;font-weight:300}.px b{font-weight:700}
-/* notes */
-.nb h1{position:absolute;right:34px;top:60px;font-weight:300;font-size:29px;color:#555;letter-spacing:.5px}.nb h1 b{font-weight:700;color:#444}
-.nb .ls{position:absolute;left:48px;right:40px;top:90px}
-.nb .ls div{height:24.65px;border-bottom:1px dotted #333}
-.nb .qb{position:absolute;left:50px;top:681.6px;display:flex;gap:6px;right:40px}
-.nb .qc{width:150px;font-size:12.5px;line-height:14px}
-.nb .qc img{width:150px;height:140px;object-fit:contain;display:block;margin-bottom:6px;padding:12px;border:0}
-.nb .qb .ls2{flex:1}.nb .ls2 div{height:24.65px;border-bottom:1px dotted #333}
-/* announcements */
-.an{border-left:0}
-.an::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:3px;background:var(--m)}
-.an .hl{position:absolute;left:49px;right:0;border-top:2px solid var(--m)}
-.an .dx{position:absolute;left:69px;top:58px;right:34px;display:flex;justify-content:space-between}
-.dx .a{font-weight:700;color:var(--m);font-size:17px}.dx .b{font-weight:300;font-size:26px;letter-spacing:-.3px}
-.dx .c{text-align:right;font-weight:300;font-size:16.5px;line-height:24px}
-.an h2{position:absolute;right:34px;top:214px;color:var(--m);font-weight:700;font-size:25px}
-.an .al{position:absolute;left:69px;top:249px;width:560px}
-.al .l{color:var(--m);font-size:18px;font-weight:300}.al .h{font-size:27px;font-weight:300;line-height:30px;letter-spacing:-.3px}.al .d{font-size:16px;font-weight:300;margin-bottom:16px}
-.an .bt{position:absolute;left:69px;top:545px;color:var(--m);font-weight:300;font-size:28px;letter-spacing:-.5px;line-height:30px}
-.an .bt small{display:block;font-size:17px;letter-spacing:0}
-.an .gr{position:absolute;left:69px;top:610px;width:410px;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
-.gr .c{font-weight:300;font-size:27px;line-height:30px;letter-spacing:-.4px}.gr .t{font-size:16.5px;font-weight:400}.gr .k{font-size:14.5px;color:#888;line-height:15px;font-weight:300;height:46px}
-.an .gq{position:absolute;left:487px;top:710px;width:110px;border-left:3px solid var(--m);padding-left:7px;font-size:11.5px;line-height:13px;color:#555}
-.an .gq img{width:122px;display:block;margin:0 0 6px -8px}
-.bar{position:fixed;right:14px;bottom:14px;z-index:9}
-.bar button{background:var(--m);color:#fff;border:0;border-radius:20px;padding:10px 18px;font:600 14px Inter,sans-serif;cursor:pointer}
-#msg{text-align:center;padding:60px 20px;color:#666}
-@page{size:1308px 924px;margin:0}
-@media print{body{background:#fff}.w{margin:0!important;width:1308px!important;height:924px!important;break-after:page}.s{transform:none!important;box-shadow:none}.bar{display:none}}
-
-/* ---- equal page margins: 56px left and right on every page ---- */
-.L,.R{--pl:56px;--pr:56px}
-.sh{right:var(--pr)}
-.ly{left:var(--pl);right:var(--pr);width:auto}
-.ft{right:var(--pr)}.ft.sf{height:34px;bottom:26px}
-.ct{right:var(--pr)}
-.cv .tag{left:56px}.cv .logo{left:56px}
-.bk p,.bk .pp{font-size:1em;line-height:1.484;margin-bottom:1.484em;color:#555;text-align:justify;font-weight:300}.bk .pp{margin-bottom:0}
-.wl h1{left:56px;width:542px}.wl .rule{left:56px}
-.wl .bd{left:56px;width:542px;height:388px;font-size:14.2px;line-height:1.55}
-.wl .gl,.wl .pa{left:56px}
-.wl .rm{left:56px;width:542px;height:176px;font-size:20px}
-.wl .rm h3{font-size:1em;letter-spacing:.1em}
-.wl li{font-size:.65em;letter-spacing:.1em;line-height:1.615}
-.od h1{right:var(--pr)}.od .r{padding-right:var(--pr)}
-.gv h2,.gv .q,.gv .pt,.gv .mp{left:56px}
-.gv .px{left:420px;width:178px;height:380px;font-size:14.5px;line-height:1.45}
-.nb h1{right:var(--pr)}.nb .ls{left:56px;right:56px}.nb .qb{left:56px;right:56px}
-.an .dx{left:56px;right:56px}.an h2{right:56px}.an .al{left:56px;right:56px;width:auto}.an .bt{left:56px}.an .gr{left:56px}
-.stl,.msg2{right:var(--pr)}
-.nb .qc{margin-top:24.65px}.nb .qc img{padding:0}
-
-.gv .px{top:499px;height:335px;display:flex;flex-direction:column;justify-content:space-between}
-.gv .px p,.gv .px>div{margin:0}
-.od .r>div:nth-child(2){white-space:nowrap}.od .r>div:nth-child(2) select{white-space:nowrap}.sh .lb{white-space:nowrap}
+body{font-family:Inter,Helvetica,Arial,sans-serif;color:var(--t);background:#fff;-webkit-text-size-adjust:100%}
+.wrap{max-width:700px;margin:0 auto;padding:22px 20px 70px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.logo{width:150px;max-width:42vw;height:auto;display:block}
+.dl{font:600 13px Inter,sans-serif;color:var(--m);border:1px solid var(--m);border-radius:20px;padding:7px 14px;text-decoration:none;white-space:nowrap}
+.dl:hover{background:var(--m);color:#fff}
+h1.tag{font-weight:300;font-size:clamp(34px,9.5vw,58px);line-height:1.03;letter-spacing:-.04em;margin:26px 0 30px}
+.sv{border-left:6px solid var(--m);padding-left:16px}
+.sv .a{color:var(--m);font-weight:700;font-size:22px}
+.sv .b{font-weight:300;font-size:26px;line-height:1.2;color:#444}
+.sv .c{font-weight:700;font-size:18px;padding-bottom:12px;border-bottom:2px dotted var(--m);display:inline-block;margin-top:2px}
+.sv .d{display:flex;gap:10px;margin-top:14px;font-weight:300;font-size:16px;line-height:1.35}
+.sv .d svg{width:20px;flex:none;margin-top:2px}
+.dots{border-top:2px dotted #e6c3c7;margin:30px 0}
+.sec{margin-top:40px}
+.wh{font-weight:400;font-size:clamp(17px,4.6vw,22px);letter-spacing:.2em;color:var(--m);line-height:1.5}
+.rule{width:70px;border-top:2px solid var(--m);margin:14px 0 18px}
+.letter{font-size:14.5px;line-height:1.55;font-weight:300;text-align:justify;white-space:pre-line}
+.gl{color:var(--m);font-size:19px;font-weight:300;margin:22px 0 12px}
+.pa{display:flex;gap:16px;align-items:center}
+.pa img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #2c6b5f}
+.pa .n{letter-spacing:.3em;font-weight:300;font-size:16px;text-transform:uppercase}.pa .r{font-size:12.5px;line-height:1.25;margin-top:3px}
+.rm h3{font-weight:300;font-size:17px;letter-spacing:.08em;margin-bottom:10px}
+.rm li{font-size:13px;letter-spacing:.06em;line-height:1.7;font-weight:300;margin-left:18px}
+.h2{font-weight:300;font-size:27px;letter-spacing:-.02em;color:#555}.h2 b{font-weight:700;color:#444}
+.rows{position:relative;margin:16px 0 0 46px;border-left:3px solid var(--m)}
+.r{position:relative;display:flex;align-items:baseline;gap:10px;padding:8px 0 8px 14px;font-size:14.5px;line-height:1.3}
+.rn{position:absolute;left:-52px;width:44px;text-align:right;font-weight:300;font-size:16px;color:#555}
+.rt{flex:1;min-width:0}.rt em{color:var(--m)}.rt b{font-weight:700}
+.rp{font-weight:300;white-space:nowrap;font-size:13.5px;color:#444}
+.nt{padding:0 0 6px 14px;font-size:11.5px;color:#777;line-height:1.4}
+.hy .lb{font-weight:700;color:var(--m);font-size:15px}
+.hy .tt{font-weight:300;font-size:26px;letter-spacing:-.02em;margin:2px 0 14px;line-height:1.15}
+.ly{columns:2;column-gap:22px;font-size:clamp(12.5px,3.3vw,15.5px);line-height:1.42}
+.ly div{min-height:1.42em;break-inside:avoid-column}.ly b{font-weight:700}
+.ft{font-size:11.5px;color:#777;line-height:1.35;margin-top:14px}
+.hl{border-top:2px solid var(--m);margin:36px 0 0}
+.dx .a{font-weight:700;color:var(--m);font-size:15px}.dx .b{font-weight:300;font-size:26px;letter-spacing:-.02em;margin-bottom:8px}
+.dx .c{font-weight:300;font-size:16px;line-height:1.55}
+.an h2{color:var(--m);font-weight:700;font-size:23px;margin-bottom:12px}
+.an .l{color:var(--m);font-size:16px;font-weight:300}.an .h{font-size:24px;font-weight:300;line-height:1.2;letter-spacing:-.02em}.an .d{font-size:14.5px;font-weight:300;margin-bottom:16px}
+.bt{color:var(--m);font-weight:300;font-size:26px;letter-spacing:-.02em;line-height:1.15}.bt small{display:block;font-size:15px;letter-spacing:0}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:18px}
+.gr .c{font-weight:300;font-size:25px;letter-spacing:-.02em;line-height:1.1}.gr .t{font-size:15px}.gr .k{font-size:13px;color:#888;font-weight:300;line-height:1.3}
+.gq{display:flex;gap:14px;align-items:center;margin-top:22px;border-left:3px solid var(--m);padding-left:12px;font-size:13px;color:#555;line-height:1.35}.gq img{width:104px}
+.gv h2{font-weight:300;font-size:30px;letter-spacing:-.03em}
+.gv .row{display:flex;gap:18px;align-items:center;margin-top:16px;font-size:16px;font-weight:300;line-height:1.35}.gv .row img{width:140px;flex:none}.gv .row .th{color:#555;margin-top:14px}
+.pt{font-weight:300;font-size:clamp(28px,7.5vw,38px);line-height:1.1;letter-spacing:-.04em}.pt b{font-weight:700;color:var(--m)}
+.mp{width:100%;height:auto;display:block;margin:16px 0}
+.px p{font-size:14.5px;line-height:1.5;font-weight:300;margin-bottom:14px}.px b{font-weight:700}
+.ab h2{font-weight:300;font-size:clamp(20px,5.4vw,27px);letter-spacing:-.03em;color:var(--m)}
+.ab p{font-size:14.5px;line-height:1.55;color:#555;font-weight:300;text-align:justify;margin-top:14px}
+.gc h2{font-weight:300;font-size:28px;letter-spacing:-.03em;color:var(--m);margin-bottom:12px}
+.ic{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;margin-bottom:8px}
+.ic i{width:32px;height:32px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+.gc .row{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}.gc .qq{text-align:center;font-size:11.5px;color:#555;width:130px;line-height:1.3;flex:none}.gc .qq img{width:130px;display:block;margin-bottom:6px}
+.pl{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;margin-top:16px}.pl img{height:44px;max-width:130px;object-fit:contain}
+.ct .qa{margin-top:16px}.ct .qn{font-weight:700;color:var(--m)}.ct .qq2{font-weight:300;font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:2px 0 6px}.ct .qb{font-weight:300;font-size:15px;line-height:1.5;white-space:pre-line}
+#msg{text-align:center;padding:80px 20px;color:#666}
+@media(max-width:380px){.gr{grid-template-columns:1fr}.rp{white-space:normal}}
+@media print{.dl{display:none}}
 </style></head><body>
-<div id="app"><div id="msg">Loading bulletin…</div></div>
-<div class="bar"><button onclick="print()">Print / Save PDF</button></div>
+<div class="wrap" id="app"><div id="msg">Loading…</div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// ===== PASTE YOUR FIREBASE CONFIG (same in edit.html) =====
 const firebaseConfig = {
   apiKey: "AIzaSyA0wwmtiMyHM6jKvR-ijH0Ba1P2KZjBlVY",
   authDomain: "rccm-bulletin.firebaseapp.com",
@@ -148,13 +87,13 @@ const firebaseConfig = {
   appId: "1:258941156964:web:94480b283edb27339be971",
   measurementId: "G-FC8V1D0GTN"
 };
-// ==========================================================
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 const A=x=>Array.isArray(x)?x.filter(Boolean):Object.values(x||{});
 const qr=u=>u?`https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=${encodeURIComponent(u)}`:'';
-const img=(s,c)=>s?`<img class="${c||''}" src="${s}" alt="">`:'';
 const roman=n=>{let r='';[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,s])=>{while(n>=v){r+=s;n-=v}});return r};
+const img=(s,c,a)=>s?`<img${c?` class="${c}"`:''} src="${s}" alt="${a||''}">`:'';
+const paras=t=>String(t||'').split(/\n\s*\n/).filter(x=>x.trim());
 let D=null,LIB={};
 const hid=k=>D.hidden&&D.hidden[k];
 function svcDate(){
@@ -168,88 +107,59 @@ const I={
  p:'<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
  pin:'<svg viewBox="0 0 24 34"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 34 12 34s12-14 12-22.3C24 5.2 18.6 0 12 0zm0 16a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" fill="#111"/></svg>'
 };
-const songs=()=>A(D.order).filter(o=>o.kind==='song');
-function songPage(n,cls){
-  const o=songs()[n];const s=o&&(D.songs||{})[o.songId];
-  if(!s)return `<div class="pg ${cls}"></div>`;
-  const ly=String(s.lyrics||'').split('\n').map(l=>/^\s*\[.*\]\s*$/.test(l)?`<div><b>${esc(l.trim())}</b></div>`:`<div>${esc(l)}</div>`).join('');
-  return `<div class="pg ${cls} ln"><div class="sh"><div class="lb">${esc((o.label||'').replace(/Hymn\/Song/i,'Hymn'))}</div><div class="tt">${esc(s.title)}</div></div><div class="ly" data-fit="${s.size||17}"${s.size?' data-manual="1"':''}>${ly}</div><div class="ft sf" data-fit="12" data-kind="box"><div>${s.credit?esc(s.credit).replace(/\n/g,'<br>'):(s.writers?'Songwriters: '+esc(s.writers):'')}</div></div><i class="num">${cls==='L'?(n===0?3:9):(n===1?4:6)}</i></div>`;
-}
-function pages(){
-  const d=svcDate(),ds=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),wd=d.toLocaleDateString('en-US',{weekday:'long'});
-  const P={};const im=D.images||{};
-  P.back=`<div class="pg L bk">`+(hid('contact')?'':`
-   <div class="abs" style="left:56px;top:92px;width:542px"><h2 data-fit="29">Redeemer Christian Church Manila (RCCM)</h2></div>
-   <div class="abs" data-fit="15.5" data-kind="box" style="left:56px;top:138px;width:542px;height:350px">${A(String(D.about||'').split(/\n\s*\n/)).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
-   <div class="dot" style="left:56px;top:495px;width:542px"></div>
-   <div class="abs" style="left:56px;top:515px"><h2>Get Connected!</h2></div>
-   <div class="abs" style="left:56px;top:562px">
-    <div class="ic"><i>${I.f}</i>${esc(D.fb)}</div><div class="ic"><i>${I.m}</i>${esc(D.email)}</div><div class="ic"><i>${I.p}</i>${esc(D.phone)}</div></div>
-   <div class="abs" style="left:448px;top:538px;width:150px"><img src="${qr(D.fbQr)}" style="width:148px;height:148px;display:block"><div class="cap" style="margin-top:12px">Or you can scan this QR<br>code for our FB page.</div></div>`)+
-   (hid('partners')?'':`<div class="dot" style="left:56px;top:758px;width:542px"></div><div class="abs" style="left:56px;top:775px"><h2>Partner Organizations</h2></div>
-   <div class="abs pl" style="left:56px;top:830px">${A(im.partners).map(s=>img(s)).join('')}</div>`)+`</div>`;
-  P.cover=`<div class="pg R cv">${img(im.logo,'logo')}<div class="tag">${esc(D.tagline)}</div>
-   <div class="sv"><div class="a">${esc(D.serviceName||'Worship service')}</div><div class="b">${wd},</div><div class="c">${ds} | ${esc(D.time)}</div>
-   <div class="d">${I.pin}<div>${md(D.venue)}</div></div></div></div>`;
-  P.p1=`<div class="pg L wl">`+(hid('welcome')?'':`<h1 data-fit="24">WELCOME TO<br>REDEEMER CHRISTIAN CHURCH MANILA!</h1><div class="rule"></div>
-   <div class="bd" data-fit="14.2" data-kind="box">${esc(D.welcome).replace(/\n/g,'<br>')}</div><div class="gl">We’re glad you’re here!</div>
-   <div class="pa">${img(im.pastor)}<div><div class="n">${esc(String(D.pastorName||'').toUpperCase().split('').join(' ').replace(/  /g,' '))}</div><div class="r">${md(D.pastorRole)}</div></div></div>
-   <div class="dot" style="left:56px;top:700px;width:542px;border-top-style:dotted"></div>
-   <div class="rm" data-fit="20" data-kind="box"><h3>A few reminders before our service begins:</h3><ul>${A(D.reminders).map(r=>`<li>${md(r)}</li>`).join('')}</ul></div>`)+`<i class="num">1</i></div>`;
-  P.p2=`<div class="pg R od ln">`+(hid('order')?'':`<h1>Order of <b>Service</b></h1><div class="rows">`+A(D.order).map((o,i)=>{
-    const s=o.kind==='song'?((D.songs||{})[o.songId]||{}).title:o.ref;
-    const nt=o.note?`<div class="nt">${esc(o.note).split('\n').map(l=>l.replace(/^(\S+:)/,'<b><i>$1</i></b>')).join('<br>')}</div>`:'';
-    return `<div class="r"><span class="rn">${roman(i+1)}.</span><div><b>${esc(o.label)}</b>${s?` - <em>${esc(s)}</em>`:''}</div><div class="p">${esc(o.person)}</div></div>${nt}`}).join('')+`</div>`)+`<i class="num">2</i></div>`;
-  P.p3=songPage(0,'L');P.p4=songPage(1,'R');P.p6=songPage(2,'R');P.p9=songPage(3,'L');
-  const c=D.creed||{};
-  const cat=D.catechism||{},ci=A(cat.items),showC=!hid('creed'),showT=!hid('catechism')&&ci.length>0;
-  const cH=showT?430:690,ctTop=showC?606:70;
-  P.p5=`<div class="pg L cr ${showC||showT?'ln':''}">`+(showC?`<div class="sh"><div class="lb">Confession of Faith</div><div class="tt">${esc(c.title)}</div></div>
-   <div class="ly" data-fit="17" style="white-space:pre-line;top:138px;left:56px;right:56px;height:${cH}px">${esc(c.text)}</div><div class="ft" style="top:${138+cH+6}px;bottom:auto;right:auto">${esc(c.footnote)}</div>`:'')+
-   (showT?`<div class="ct" data-fit="${showC?15:17}" data-kind="box" style="top:${ctTop}px;height:${924-ctTop-50}px"><div class="cl">The New City Catechism</div>${ci.map(q=>`<div class="qa"><div class="qn">Question #${esc(q.num)}:</div><div class="qq">${esc(q.q)}</div><div class="qb">${esc(q.a)}</div></div>`).join('')}<div class="cf">${esc(cat.credit)}</div></div>`:'')+`<i class="num">5</i></div>`;
-  const g=D.giving||{},pl=D.plant||{};
-  P.p7=`<div class="pg L gv">`+(hid('giving')?'':`<h2>${esc(g.title)}</h2>${img(im.giveQr,'q')}<div class="t1">${md(g.text)}</div><div class="t2">${md(g.thanks)}</div>`)+
-   (hid('giving')||hid('plant')?'':'<div class="dot" style="left:56px;top:362px;width:542px"></div>')+
-   (hid('plant')?'':`<div class="pt">${md(pl.title)}</div>${img(im.map,'mp')}<div class="px" data-fit="14.5" data-kind="box">${String(pl.text||'').split(/\n\s*\n/).filter(x=>x.trim()).map(x=>`<p>${md(x)}</p>`).join('')}</div>`)+`<i class="num">7</i></div>`;
-  P.p8=`<div class="pg R nb">`+(hid('notes')?'':`<h1>REFLECTION <b>NOTES</b></h1><div class="ls">${'<div></div>'.repeat(24)}</div>
-   <div class="qb"><div class="qc"><img src="${(D.images||{}).prayerQr||qr(D.prayerQr)}" alt="">${esc(D.prayerCaption||'How can we pray for you? Send a prayer request here.')}</div><div class="ls2">${'<div></div>'.repeat(8)}</div></div>`)+`<i class="num">8</i></div>`;
-  const an=A(D.announcements),gr=A(D.groups);
-  P.p10=`<div class="pg R an">`+(hid('doxology')?'':`<div class="dx"><div><div class="a">Doxology</div><div class="b">${esc((D.doxology||{}).title)}</div></div><div class="c">${md((D.doxology||{}).text)}</div></div>`)+
-   '<div class="hl" style="top:200px"></div>'+(hid('announcements')?'':`<h2>Announcements</h2><div class="al">${an.map(a=>`<div class="l">${esc(a.label)}</div><div class="h">${esc(a.title)}</div><div class="d">${esc(a.detail)}</div>`).join('')}</div>`)+
-   '<div class="hl" style="top:527px"></div>'+(hid('groups')?'':`<div class="bt">Bible Reading in the City<small>(Schedules and contact people)</small></div>
-   <div class="gr">${gr.map(x=>`<div><div class="c">${esc(x.city)}</div><div class="t">${esc(x.when)}</div><div class="k">${esc(x.contacts)}</div></div>`).join('')}</div>
-   <div class="gq"><img src="${im.groupsQr||qr(D.groupsQr)}" alt="">If you’re interested to join, <b>scan the QR code</b> to contact us.</div>`)+`<i class="num">10</i></div>`;
-  return P;
-}
 function render(){
-  if(!D){document.getElementById('app').innerHTML='<div id="msg">No bulletin published yet. Open edit.html and save one.</div>';return}
-  D.songs=Object.assign({},D.songs||{},LIB);
-  const P=pages();
-  const sp=[['back','cover'],['p1','p10'],['p9','p2'],['p3','p8'],['p7','p4'],['p5','p6']];
-  document.getElementById('app').innerHTML=sp.map(([a,b])=>`<div class="w"><div class="s">${P[a]}${P[b]}</div></div>`).join('');
-  fit();fitAll();
+  const app=document.getElementById('app');
+  if(!D){app.innerHTML='<div id="msg">No bulletin published yet.</div>';return}
+  const SG=Object.assign({},D.songs||{},LIB),im=D.images||{};
+  const d=svcDate(),ds=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),wd=d.toLocaleDateString('en-US',{weekday:'long'});
+  const ord=A(D.order);let h='';
+  // header + service info
+  h+=`<div class="top">${img(im.logo,'logo','Redeemer Christian Church Manila')||'<span></span>'}<a class="dl" href="print.html?print=1">Download PDF</a></div>
+   <h1 class="tag">${esc(D.tagline)}</h1>
+   <div class="sv"><div class="a">${esc(D.serviceName||'Worship service')}</div><div class="b">${wd},</div><div class="c">${ds} | ${esc(D.time)}</div><div class="d">${I.pin}<div>${md(D.venue)}</div></div></div>`;
+  // welcome
+  if(!hid('welcome'))h+=`<div class="sec"><div class="wh">WELCOME TO<br>REDEEMER CHRISTIAN CHURCH MANILA!</div><div class="rule"></div>
+   <div class="letter">${esc(D.welcome)}</div><div class="gl">We’re glad you’re here!</div>
+   <div class="pa">${img(im.pastor)}<div><div class="n">${esc(D.pastorName)}</div><div class="r">${md(D.pastorRole)}</div></div></div>
+   <div class="dots"></div><div class="rm"><h3>A few reminders before our service begins:</h3><ul>${A(D.reminders).map(r=>`<li>${md(r)}</li>`).join('')}</ul></div></div>`;
+  // order of service
+  if(!hid('order'))h+=`<div class="sec"><div class="h2">Order of <b>Service</b></div><div class="rows">`+ord.map((o,i)=>{
+    const s=o.kind==='song'?(SG[o.songId]||{}).title:o.ref;
+    const nt=o.note?`<div class="nt">${esc(o.note).split('\n').map(l=>l.replace(/^(\S+:)/,'<b><i>$1</i></b>')).join('<br>')}</div>`:'';
+    return `<div class="r"><span class="rn">${roman(i+1)}.</span><div class="rt"><b>${esc(o.label)}</b>${s?` - <em>${esc(s)}</em>`:''}</div><div class="rp">${esc(o.person)}</div></div>${nt}`}).join('')+`</div></div>`;
+  // songs
+  ord.filter(o=>o.kind==='song').forEach(o=>{const s=SG[o.songId];if(!s)return;
+    const ly=String(s.lyrics||'').split('\n').map(l=>/^\s*\[.*\]\s*$/.test(l)?`<div><b>${esc(l.trim())}</b></div>`:`<div>${esc(l)}</div>`).join('');
+    const cr=s.credit?esc(s.credit).replace(/\n/g,'<br>'):(s.writers?'Songwriters: '+esc(s.writers):'');
+    h+=`<div class="sec hy"><div class="lb">${esc((o.label||'').replace(/Hymn\/Song/i,'Hymn'))}</div><div class="tt">${esc(s.title)}</div><div class="ly">${ly}</div>${cr?`<div class="ft">${cr}</div>`:''}</div>`});
+  // creed + catechism
+  const c=D.creed||{},cat=D.catechism||{},ci=A(cat.items);
+  if(!hid('creed'))h+=`<div class="sec hy"><div class="lb">Confession of Faith</div><div class="tt">${esc(c.title)}</div><div class="ly" style="white-space:pre-line">${esc(c.text)}</div>${c.footnote?`<div class="ft">${esc(c.footnote)}</div>`:''}</div>`;
+  if(!hid('catechism')&&ci.length)h+=`<div class="sec hy ct"><div class="lb">The New City Catechism</div>${ci.map(q=>`<div class="qa"><div class="qn">Question #${esc(q.num)}:</div><div class="qq2">${esc(q.q)}</div><div class="qb">${esc(q.a)}</div></div>`).join('')}<div class="ft">${esc(cat.credit)}</div></div>`;
+  // doxology
+  if(!hid('doxology'))h+=`<div class="sec dx"><div class="a">Doxology</div><div class="b">${esc((D.doxology||{}).title)}</div><div class="c">${md((D.doxology||{}).text)}</div></div>`;
+  // announcements
+  if(!hid('announcements'))h+=`<div class="hl"></div><div class="sec an" style="margin-top:28px"><h2>Announcements</h2>${A(D.announcements).map(a=>`<div class="l">${esc(a.label)}</div><div class="h">${esc(a.title)}</div><div class="d">${esc(a.detail)}</div>`).join('')}</div>`;
+  // bible reading groups
+  if(!hid('groups'))h+=`<div class="hl"></div><div class="sec" style="margin-top:28px"><div class="bt">Bible Reading in the City<small>(Schedules and contact people)</small></div>
+   <div class="gr">${A(D.groups).map(x=>`<div><div class="c">${esc(x.city)}</div><div class="t">${esc(x.when)}</div><div class="k">${esc(x.contacts)}</div></div>`).join('')}</div>
+   ${(im.groupsQr||D.groupsQr)?`<div class="gq">${img(im.groupsQr||qr(D.groupsQr),'','QR')}<div>If you’re interested to join, <b>scan the QR code</b> to contact us.</div></div>`:''}</div>`;
+  // giving
+  const g=D.giving||{},pl=D.plant||{};
+  if(!hid('giving'))h+=`<div class="dots"></div><div class="gv"><h2>${esc(g.title)}</h2><div class="row">${img(im.giveQr,'','Giving QR')}<div><div>${md(g.text)}</div><div class="th">${md(g.thanks)}</div></div></div></div>`;
+  // church plant
+  if(!hid('plant'))h+=`<div class="dots"></div><div class="sec" style="margin-top:0"><div class="pt">${md(pl.title)}</div>${img(im.map,'mp','Map')}<div class="px">${paras(pl.text).map(x=>`<p>${md(x)}</p>`).join('')}</div></div>`;
+  // about + connect + partners
+  if(!hid('contact'))h+=`<div class="dots"></div><div class="ab"><h2>Redeemer Christian Church Manila (RCCM)</h2>${paras(D.about).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+   <div class="sec gc"><h2>Get Connected!</h2><div class="row"><div><div class="ic"><i>${I.f}</i>${esc(D.fb)}</div><div class="ic"><i>${I.m}</i>${esc(D.email)}</div><div class="ic"><i>${I.p}</i>${esc(D.phone)}</div></div>
+   ${D.fbQr?`<div class="qq"><img src="${qr(D.fbQr)}" alt="QR">Or you can scan this QR code for our FB page.</div>`:''}</div></div>`;
+  if(!hid('partners')&&A(im.partners).length)h+=`<div class="dots"></div><div class="gc"><h2>Partner Organizations</h2><div class="pl">${A(im.partners).map(s=>img(s)).join('')}</div></div>`;
+  app.innerHTML=h;
 }
-function fitAll(){document.querySelectorAll('[data-fit]').forEach(el=>{
-  let s=+el.dataset.fit||17;el.style.paddingTop='';el.style.fontSize=s+'px';
-  if(el.dataset.manual)return;
-  const box=el.dataset.kind==='box';
-  const over=()=>{
-    if(box)return el.scrollHeight>el.clientHeight+1;
-    if(el.scrollWidth>el.clientWidth+1)return true;
-    const l=el.lastElementChild;if(!l)return false;
-    const a=l.getBoundingClientRect(),b=el.getBoundingClientRect();
-    return a.right>b.right+1||a.left>=b.right-1};
-  while(over()&&s>6){s-=.25;el.style.fontSize=s+'px'}
-  if(el.classList.contains('sf')&&el.firstElementChild)el.style.paddingTop=Math.max(0,el.clientHeight-el.firstElementChild.offsetHeight)+'px'})}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
-function fit(){
-  const k=Math.min(1,(innerWidth-16)/1308);
-  document.querySelectorAll('.w').forEach(w=>{w.style.width=1308*k+'px';w.style.height=924*k+'px';w.firstChild.style.transform=`scale(${k})`});
-}
-addEventListener('resize',fit);
 try{
-  firebase.initializeApp(firebaseConfig);
-  const db=firebase.database();db.ref('songs').on('value',s=>{LIB=s.val()||{};render()});db.ref('bulletin').on('value',s=>{D=s.val();render()},e=>{document.getElementById('app').innerHTML='<div id="msg">Could not read Firebase: '+esc(e.message)+'</div>'});
+  firebase.initializeApp(firebaseConfig);const db=firebase.database();
+  db.ref('songs').on('value',s=>{LIB=s.val()||{};render()});
+  db.ref('bulletin').on('value',s=>{D=s.val();render()},e=>{document.getElementById('app').innerHTML='<div id="msg">Could not read Firebase: '+esc(e.message)+'</div>'});
 }catch(e){document.getElementById('app').innerHTML='<div id="msg">Add your Firebase config at the top of this file.</div>'}
-setInterval(()=>D&&render(),60000); // keeps the auto date fresh past midnight
+setInterval(()=>D&&render(),60000);
 </script></body></html>
