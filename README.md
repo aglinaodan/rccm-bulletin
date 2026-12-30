@@ -6,10 +6,11 @@ A two-page web app that produces the weekly printable bulletin for Redeemer Chri
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Viewer. Reads from Firebase in real time and renders the bulletin as six landscape spreads, matching the printed PDF. |
-| `edit.html` | Editor. Edits all bulletin data and the song library, then saves to Firebase. |
+| `index.html` | Public website. A single scrolling page that looks like bulletin.redeemermanila.org. Reads from Firebase in real time. Has a Download PDF button. |
+| `print.html` | Booklet view. Renders the bulletin as six landscape spreads matching the printed PDF. Use its Print / Save PDF button. `print.html?print=1` opens the print dialog automatically. |
+| `edit.html` | Editor. Edits all bulletin data and the song library on the page layouts, then saves to Firebase. |
 
-Both files are standalone. There is no build step and nothing to install.
+All three files are standalone. There is no build step and nothing to install.
 
 ## Features
 
@@ -53,7 +54,7 @@ You do not need Firestore, Storage or Authentication to get started. Images are 
 
 ### Step 4: Paste the config into both files
 
-Open `index.html` and `edit.html`. Near the top of the script, find this block and fill it in **in both files** with the same values:
+Open `index.html`, `print.html` and `edit.html`. Near the top of the script in each file, find this block and fill it in **in all three files** with the same values:
 
 ```js
 const firebaseConfig = {
@@ -111,7 +112,7 @@ Option B needs two extra things:
 Any static host works:
 
 - **GitHub Pages:** push the repo, then Settings → Pages → deploy from the main branch.
-- **Firebase Hosting, Netlify or Cloudflare Pages:** upload `index.html` and `edit.html`.
+- **Firebase Hosting, Netlify or Cloudflare Pages:** upload `index.html`, `print.html` and `edit.html`.
 - **Locally:** open the files in a browser. This works, but a local server is more reliable than opening the file directly.
 
 If you later use Authentication, add your domain (for example `bulletin.redeemermanila.org`) under **Authentication → Settings → Authorized domains**.
@@ -125,7 +126,7 @@ If you later use Authentication, add your domain (for example `bulletin.redeemer
    - images: cover logo, pastor photo, giving QR, church plant map, partner logos
    - QR links: Bible Reading contact form and prayer request form
 3. Click **Save to Firebase**. The status shows the save time.
-4. Open `index.html` and check the six spreads.
+4. Open `index.html` to check the website, and `print.html` to check the six spreads.
 
 ---
 
@@ -135,7 +136,7 @@ If you later use Authentication, add your domain (for example `bulletin.redeemer
 2. Update the **Order of service** (people, scripture, message title) and pick the songs for the week from the saved library.
 3. Update announcements and any other changed sections.
 4. Click **Save to Firebase**.
-5. Open `index.html`, then use **Print / Save PDF**.
+5. Open `print.html`, then use **Print / Save PDF** (or use the Download PDF button on `index.html`).
 
 The date updates by itself. Use the date override only for a special service on another day.
 
@@ -184,7 +185,7 @@ The first four `song` items in the order of service fill the four song pages. Ex
 
 ## Printing
 
-- Click **Print / Save PDF** in the viewer.
+- Open `print.html` and click **Print / Save PDF**.
 - Page size is set to 1308 x 924 px (landscape) with no margins.
 - Turn off browser headers and footers in the print dialog.
 
